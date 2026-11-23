@@ -37,9 +37,9 @@ The 14 evaluated algorithms span several distinct design paradigms based on thei
 
 ### The results
 
-Across this grid, no online algorithm reliably outperforms default LRU.
+Across this grid, shown in [Figure 1](#fig-grid), no online algorithm reliably outperforms default LRU.
 
-{{< diagram size="wide" caption="*Figure 1.* Block hit ratio on the two production traces for fourteen online eviction algorithms and Belady's offline optimum, at the four cache sizes: the same measurement, grouping and colours as Figure 2 of the paper. The shaded groups are per-replica HBM; 1 TiB is the global pool. LRU is the first bar of each group, so an algorithm beats it only where its bar is taller. Note the axis starts at 0.45 on FreeInference and 0.35 on Chutes; exact values for every bar are in the data table under each panel." >}}
+{{< diagram id="fig-grid" size="wide" caption="*Figure 1.* Block hit ratio for fourteen online algorithms and Belady's offline optimum, at four cache sizes on both traces. Shaded groups are per-replica HBM, and 1 TiB is a global pool. LRU is the first bar of each group, so an algorithm beats it only where its bar is taller, and almost none do. The axis starts at 0.45 on FreeInference and 0.35 on Chutes." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--box" style="--c: #d62728"></i>LRU</span>
   <span><i class="fig-key fig-key--box" style="--c: #9467bd"></i>ARC</span>
@@ -141,24 +141,24 @@ Across this grid, no online algorithm reliably outperforms default LRU.
 
 ## What makes a prefix cache different?
 
-The prefix-cache workload has fundamental structural properties that classical eviction algorithms never anticipated. These properties explain why decades of replacement research fail to beat simple recency.
+To understand why these sophisticated algorithms failed to beat simple LRU, we analyzed the FreeInference trace alongside two classical benchmarks: Wikipedia CDN (web) and CloudPhysics w01 (block storage). While conventional eviction policies were designed around independent web requests and persistent disk blocks, prefix caching introduces fundamentally different temporal dynamics.
 
 ### Sessions set the pace
 
-Prefix reuse comes almost entirely from the next turn of an active session. When a human chats with a model or an agent executes a tool loop, requests arrive at a steady, predictable rhythm governed by typing and tool execution:
-- **Reuse intervals are remarkably short:** The median intra-session reuse interval is just 8.2 seconds, and 99.7% of reuse gaps are under 22 minutes. System prompts (10.0s median) and conversation history (11.2s median) follow nearly identical cadences.
-- **Lifetimes are strictly session-bounded:** In FreeInference, the median session lasts 55 seconds, and 90% finish within 14 minutes. Once a session ends, its conversational blocks are dead—they are never accessed again.
-- **Over half of all blocks are one-hit wonders:** 53.0% of unique blocks are accessed exactly once. For the blocks that *are* reused, 77.7% finish their entire lifecycle within 30 minutes.
+Prefix reuse comes primarily from the next turn of an active session. When a human chats with a model or an agent executes a tool loop, requests arrive at a steady, predictable rhythm (numbers are from FreeInference trace):
+- **Reuse intervals are remarkably short:** The median intra-session reuse interval is just 8.2 seconds, and 99.7% of reuse gaps are under 22 minutes.
+- **Lifetimes are strictly session-bounded:** The median session lasts 55 seconds, and 90% finish within 14 minutes. Once a session ends, its conversational blocks are never accessed again.
+- **Over half of all blocks are one-hit wonders:** 53.0% of unique blocks are accessed only once. Even for the blocks that are reused, 77.7% finish their entire lifecycle within 30 minutes.
 
-This stands in stark contrast to traditional systems. In FreeInference, the 90th-percentile block lifetime is 33 minutes (2,000 seconds). On CloudPhysics block storage, it is 3.6 days; on Wikipedia web caching, it is 17.8 days. Reuse intervals show the same gulf: the 90th-percentile reuse interval is 65 seconds in prefix caching, versus 25 hours on Wikipedia and 3.6 days on block storage. 
+[Figure 2](#fig-timing) shows how far this is from traditional systems. In FreeInference trace, the 90th-percentile block lifetime is 33 minutes (2,000 seconds). On CloudPhysics block storage trace, it is 3.6 days; on Wikipedia web caching, it is 17.8 days. Reuse intervals also show the similar contrast: the 90th-percentile reuse interval is 65 seconds in prefix caching, versus 25 hours on Wikipedia and 3.6 days on block storage. 
 
 Plain LRU works so well because recency is an almost perfect proxy for whether a session is currently alive.
 
-{{< diagram size="large" caption="*Figure 2.* Object lifetime and reuse interval, as cumulative distributions over the prefix cache (FreeInference), a block-storage trace (CloudPhysics) and a web trace (Wikipedia 2019). The prefix-cache 90th-percentile lifetime is 2,000 seconds, against 3.6 days for block storage and 17.8 days for web; its 90th-percentile reuse interval is 64.9 seconds, against 25 hours for web and 3.6 days for block storage. Every curve starts at the share of objects accessed exactly once, which is similar across the three (53.0%, 54.1%, 56.1%)." >}}
+{{< diagram id="fig-timing" size="large" caption="*Figure 2.* Object lifetime and reuse interval as cumulative distributions, on the prefix cache, a block-storage trace and a web trace. Both prefix-cache curves sit two to three orders of magnitude to the left of the others, meaning that blocks are reused within seconds and die with their session. The lifetime curves start at the share of objects accessed exactly once." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--red"></i>LLM prefix cache</span>
-  <span><i class="fig-key fig-key--slate"></i>Block storage</span>
-  <span><i class="fig-key fig-key--blue"></i>Web</span>
+  <span><i class="fig-key fig-key--blue"></i>Block storage</span>
+  <span><i class="fig-key fig-key--green"></i>Web</span>
 </div>
 <div class="fig-plots">
   <figure class="fig-plot">
@@ -171,8 +171,8 @@ Plain LRU works so well because recency is an almost perfect proxy for whether a
         "decimals": 3,
         "data": [
           {"type": "scatter", "name": "LLM prefix cache", "color": "red", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.5303, 0.5303, 0.5304, 0.5305, 0.5317, 0.5359, 0.5372, 0.5385, 0.5459, 0.55, 0.556, 0.5642, 0.5762, 0.5907, 0.6107, 0.6353, 0.6642, 0.6943, 0.7264, 0.7582, 0.7903, 0.8171, 0.8461, 0.8701, 0.8918, 0.9159, 0.9363, 0.9518, 0.9665, 0.9725, 0.9785, 0.9861, 0.9911, 0.994, 0.9966, 0.9978, 0.9989, 0.9993, 0.9998, 1.0, 1.0, 1.0, 1.0, 1.0]},
-          {"type": "scatter", "name": "Block storage", "color": "slate", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.541, 0.5411, 0.5412, 0.5414, 0.5415, 0.5417, 0.5419, 0.5423, 0.5425, 0.5429, 0.5434, 0.5439, 0.5444, 0.5451, 0.5459, 0.5467, 0.5477, 0.5481, 0.5487, 0.5493, 0.5498, 0.5508, 0.5512, 0.5514, 0.555, 0.5563, 0.5716, 0.6836, 0.7681, 0.9955, 0.9988, 1.0, 1.0, 1.0, 1.0, 1.0]},
-          {"type": "scatter", "name": "Web", "color": "blue", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.5607, 0.5607, 0.5607, 0.5607, 0.5607, 0.5607, 0.5625, 0.5625, 0.5631, 0.5635, 0.5641, 0.5646, 0.5653, 0.5662, 0.5672, 0.5682, 0.5693, 0.5706, 0.5717, 0.5727, 0.5737, 0.5745, 0.5754, 0.5763, 0.5772, 0.5781, 0.579, 0.5803, 0.5816, 0.5832, 0.5856, 0.5884, 0.5921, 0.5976, 0.6066, 0.6165, 0.6317, 0.6532, 0.6807, 0.7242, 0.7923, 0.9036, 1.0, 1.0]}
+          {"type": "scatter", "name": "Block storage", "color": "blue", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.5409, 0.541, 0.5411, 0.5412, 0.5414, 0.5415, 0.5417, 0.5419, 0.5423, 0.5425, 0.5429, 0.5434, 0.5439, 0.5444, 0.5451, 0.5459, 0.5467, 0.5477, 0.5481, 0.5487, 0.5493, 0.5498, 0.5508, 0.5512, 0.5514, 0.555, 0.5563, 0.5716, 0.6836, 0.7681, 0.9955, 0.9988, 1.0, 1.0, 1.0, 1.0, 1.0]},
+          {"type": "scatter", "name": "Web", "color": "green", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.5607, 0.5607, 0.5607, 0.5607, 0.5607, 0.5607, 0.5625, 0.5625, 0.5631, 0.5635, 0.5641, 0.5646, 0.5653, 0.5662, 0.5672, 0.5682, 0.5693, 0.5706, 0.5717, 0.5727, 0.5737, 0.5745, 0.5754, 0.5763, 0.5772, 0.5781, 0.579, 0.5803, 0.5816, 0.5832, 0.5856, 0.5884, 0.5921, 0.5976, 0.6066, 0.6165, 0.6317, 0.6532, 0.6807, 0.7242, 0.7923, 0.9036, 1.0, 1.0]}
         ],
         "layout": {"xaxis": {"title": {"text": "Seconds (log scale)"}, "type": "log", "range": [-1, 6.48], "tickvals": [1, 60, 3600, 86400, 604800], "ticktext": ["1s", "1min", "1h", "1d", "1wk"]}, "yaxis": {"title": {"text": "CDF over distinct objects"}, "range": [0, 1.02], "dtick": 0.25}}
       }
@@ -188,8 +188,8 @@ Plain LRU works so well because recency is an almost perfect proxy for whether a
         "decimals": 3,
         "data": [
           {"type": "scatter", "name": "LLM prefix cache", "color": "red", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.0016, 0.0021, 0.0027, 0.0033, 0.0044, 0.0083, 0.0197, 0.054, 0.1082, 0.1835, 0.2927, 0.4527, 0.6175, 0.7359, 0.8136, 0.8691, 0.905, 0.9352, 0.9571, 0.9703, 0.9811, 0.9865, 0.9903, 0.9929, 0.9946, 0.9959, 0.9966, 0.9972, 0.9977, 0.9981, 0.9986, 0.9991, 0.9994, 0.9997, 0.9998, 0.9999, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]},
-          {"type": "scatter", "name": "Block storage", "color": "slate", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.0096, 0.0096, 0.0096, 0.0096, 0.0096, 0.0096, 0.0181, 0.0181, 0.0273, 0.0352, 0.0518, 0.0706, 0.0982, 0.1343, 0.1917, 0.2239, 0.2588, 0.2879, 0.312, 0.3347, 0.3547, 0.3662, 0.3722, 0.3756, 0.3773, 0.3786, 0.381, 0.384, 0.3866, 0.3891, 0.3913, 0.3935, 0.3998, 0.405, 0.4287, 0.583, 0.698, 0.9989, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]},
-          {"type": "scatter", "name": "Web", "color": "blue", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.0162, 0.0162, 0.0162, 0.0162, 0.0162, 0.0162, 0.0281, 0.0281, 0.0346, 0.0397, 0.0479, 0.0579, 0.069, 0.0849, 0.1032, 0.1238, 0.1481, 0.1772, 0.2087, 0.2439, 0.2828, 0.3248, 0.37, 0.4201, 0.4696, 0.5203, 0.5717, 0.6221, 0.6699, 0.7147, 0.7566, 0.7953, 0.8311, 0.8661, 0.9013, 0.926, 0.9484, 0.9657, 0.9796, 0.99, 0.9967, 0.9998, 1.0, 1.0]}
+          {"type": "scatter", "name": "Block storage", "color": "blue", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.0096, 0.0096, 0.0096, 0.0096, 0.0096, 0.0096, 0.0181, 0.0181, 0.0273, 0.0352, 0.0518, 0.0706, 0.0982, 0.1343, 0.1917, 0.2239, 0.2588, 0.2879, 0.312, 0.3347, 0.3547, 0.3662, 0.3722, 0.3756, 0.3773, 0.3786, 0.381, 0.384, 0.3866, 0.3891, 0.3913, 0.3935, 0.3998, 0.405, 0.4287, 0.583, 0.698, 0.9989, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]},
+          {"type": "scatter", "name": "Web", "color": "green", "x": [0.103, 0.154, 0.23, 0.345, 0.516, 0.772, 1.15, 1.73, 2.59, 3.87, 5.79, 8.66, 13.0, 19.4, 29.0, 43.4, 64.9, 97.2, 145.0, 218.0, 325.0, 487.0, 729.0, 1090.0, 1630.0, 2440.0, 3650.0, 5460.0, 8180.0, 12200.0, 18300.0, 27400.0, 41000.0, 61300.0, 91700.0, 137000.0, 205000.0, 307000.0, 460000.0, 688000.0, 1030000.0, 1540000.0, 2300000.0, 2820000.0], "y": [0.0162, 0.0162, 0.0162, 0.0162, 0.0162, 0.0162, 0.0281, 0.0281, 0.0346, 0.0397, 0.0479, 0.0579, 0.069, 0.0849, 0.1032, 0.1238, 0.1481, 0.1772, 0.2087, 0.2439, 0.2828, 0.3248, 0.37, 0.4201, 0.4696, 0.5203, 0.5717, 0.6221, 0.6699, 0.7147, 0.7566, 0.7953, 0.8311, 0.8661, 0.9013, 0.926, 0.9484, 0.9657, 0.9796, 0.99, 0.9967, 0.9998, 1.0, 1.0]}
         ],
         "layout": {"xaxis": {"title": {"text": "Seconds (log scale)"}, "type": "log", "range": [-1, 6.48], "tickvals": [1, 60, 3600, 86400, 604800], "ticktext": ["1s", "1min", "1h", "1d", "1wk"]}, "yaxis": {"title": {"text": "CDF over reuses"}, "range": [0, 1.02], "dtick": 0.25}}
       }
@@ -198,21 +198,21 @@ Plain LRU works so well because recency is an almost perfect proxy for whether a
 </div>
 {{< /diagram >}}
 
-**Takeaway:** Recency works because reuse is paced by active sessions.
+**Takeaway:** Recency should be used as the primary eviction signal because reuse is paced by active sessions.
 
 ### Frequency measures the past, not the next turn
 
 Frequency fails as an eviction ranking key because access counts measure past conversation length, not when the next turn will arrive. 
 
-Because request arrivals are paced by human typing or tool execution, a block accessed 20 times is no more urgent than a block accessed 3 times—both are equally likely to be requested again in the next ten seconds. In traditional web and storage workloads, higher frequency strongly predicts shorter reuse intervals (falling by five orders of magnitude on Wikipedia). In prefix caching, the median reuse interval is dead flat between 8.7 and 15.8 seconds across every frequency bin, from 2 accesses all the way to 13,000. LFU fails because it clings to blocks from long, completed sessions while evicting freshly active ones.
+Because request arrivals are paced by human typing or tool execution, a block accessed 20 times is no more urgent than a block accessed 3 times—both are equally likely to be requested again in the next ten seconds. [Figure 3](#fig-frequency) measures this directly. In traditional web and storage workloads, higher frequency strongly predicts shorter reuse intervals (falling by five orders of magnitude on Wikipedia). In prefix caching, the median reuse interval is dead flat between 8.7 and 15.8 seconds across every frequency bin, from 2 accesses all the way to 13,000. LFU fails because it clings to blocks from long, completed sessions while evicting freshly active ones.
 
 Where frequency *does* help is admission filtering: keeping out blocks that will never be reused. In FreeInference, the probability that a block is reused again jumps from 69.4% after its first access to 88.7% after its second, and stabilizes above 92% from four accesses onward. Frequency cannot tell you what to evict, but it can filter out transient, single-turn prompts before they consume valuable GPU memory.
 
-{{< diagram size="large" caption="*Figure 3.* Median reuse interval against frequency, and the probability of another reuse against the accesses a block has had so far. On FreeInference the median reuse interval is flat between 8.7 and 15.8 seconds across every frequency bin, while on the web trace it falls from 460,000 seconds to 2.6 seconds. Reuse probability on FreeInference jumps from 69.4% after one access to 88.7% after two. Three block-storage bins sit on the panel's floor, which is that trace's one-second timestamp resolution." >}}
+{{< diagram id="fig-frequency" size="large" caption="*Figure 3.* Median reuse interval against frequency, and the probability of another reuse against accesses so far. The prefix-cache interval is flat across every frequency bin while the web interval falls by five orders of magnitude, so an access count says nothing about when the next turn arrives. The three block-storage bins on the floor are that trace's one-second timestamp resolution." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--red"></i>LLM prefix cache</span>
-  <span><i class="fig-key fig-key--slate"></i>Block storage</span>
-  <span><i class="fig-key fig-key--blue"></i>Web</span>
+  <span><i class="fig-key fig-key--blue"></i>Block storage</span>
+  <span><i class="fig-key fig-key--green"></i>Web</span>
 </div>
 <div class="fig-plots">
   <figure class="fig-plot">
@@ -227,12 +227,12 @@ Where frequency *does* help is admission filtering: keeping out blocks that will
           {"type": "scatter", "name": "LLM prefix cache", "color": "red", "legendgroup": "LLM prefix cache", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0], "y": [4.73, 4.73, 4.73, 4.73, 4.73, 8.66, 8.66, 8.66, 8.66, 4.73, 8.66, 8.66, 8.66, 4.73, 8.66, 8.66], "line": {"width": 0}, "hoverinfo": "skip", "showlegend": false},
           {"type": "scatter", "name": "LLM prefix cache", "color": "red", "legendgroup": "LLM prefix cache", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0], "y": [97.2, 53.1, 29.0, 29.0, 29.0, 29.0, 29.0, 29.0, 29.0, 15.8, 29.0, 29.0, 29.0, 29.0, 29.0, 29.0], "fill": "tonexty", "showlegend": false},
           {"type": "scatter", "name": "LLM prefix cache", "color": "red", "legendgroup": "LLM prefix cache", "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0], "y": [15.8, 15.8, 15.8, 8.66, 15.8, 15.8, 15.8, 15.8, 15.8, 8.66, 15.8, 15.8, 15.8, 8.66, 15.8, 15.8]},
-          {"type": "scatter", "name": "Block storage", "color": "slate", "legendgroup": "Block storage", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 7500.0], "y": [137000.0, 29.0, 29.0, 29.0, 29.0, 15.8, 8.66, 0.001, 0.001, 0.001, 97.2, 178.0, 0.001], "line": {"width": 0}, "hoverinfo": "skip", "showlegend": false},
-          {"type": "scatter", "name": "Block storage", "color": "slate", "legendgroup": "Block storage", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 7500.0], "y": [460000.0, 137000.0, 596.0, 97.2, 97.2, 53.1, 29.0, 8.66, 97.2, 0.001, 325.0, 596.0, 4.73], "fill": "tonexty", "showlegend": false},
-          {"type": "scatter", "name": "Block storage", "color": "slate", "legendgroup": "Block storage", "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 7500.0], "y": [251000.0, 178.0, 178.0, 29.0, 53.1, 29.0, 15.8, 0.001, 2.59, 0.001, 97.2, 325.0, 0.001]},
-          {"type": "scatter", "name": "Web", "color": "blue", "legendgroup": "Web", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0, 23700.0, 42200.0, 75000.0], "y": [75000.0, 75000.0, 41000.0, 22400.0, 12200.0, 6680.0, 3650.0, 2000.0, 1090.0, 596.0, 325.0, 178.0, 178.0, 97.2, 29.0, 29.0, 8.66, 4.73, 0.001], "line": {"width": 0}, "hoverinfo": "skip", "showlegend": false},
-          {"type": "scatter", "name": "Web", "color": "blue", "legendgroup": "Web", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0, 23700.0, 42200.0, 75000.0], "y": [841000.0, 460000.0, 460000.0, 251000.0, 137000.0, 75000.0, 41000.0, 22400.0, 12200.0, 6680.0, 3650.0, 2000.0, 1090.0, 596.0, 325.0, 178.0, 97.2, 53.1, 8.66], "fill": "tonexty", "showlegend": false},
-          {"type": "scatter", "name": "Web", "color": "blue", "legendgroup": "Web", "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0, 23700.0, 42200.0, 75000.0], "y": [460000.0, 251000.0, 137000.0, 75000.0, 75000.0, 22400.0, 12200.0, 6680.0, 3650.0, 3650.0, 2000.0, 1090.0, 596.0, 325.0, 178.0, 97.2, 29.0, 15.8, 2.59]}
+          {"type": "scatter", "name": "Block storage", "color": "blue", "legendgroup": "Block storage", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 7500.0], "y": [137000.0, 29.0, 29.0, 29.0, 29.0, 15.8, 8.66, 0.001, 0.001, 0.001, 97.2, 178.0, 0.001], "line": {"width": 0}, "hoverinfo": "skip", "showlegend": false},
+          {"type": "scatter", "name": "Block storage", "color": "blue", "legendgroup": "Block storage", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 7500.0], "y": [460000.0, 137000.0, 596.0, 97.2, 97.2, 53.1, 29.0, 8.66, 97.2, 0.001, 325.0, 596.0, 4.73], "fill": "tonexty", "showlegend": false},
+          {"type": "scatter", "name": "Block storage", "color": "blue", "legendgroup": "Block storage", "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 7500.0], "y": [251000.0, 178.0, 178.0, 29.0, 53.1, 29.0, 15.8, 0.001, 2.59, 0.001, 97.2, 325.0, 0.001]},
+          {"type": "scatter", "name": "Web", "color": "green", "legendgroup": "Web", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0, 23700.0, 42200.0, 75000.0], "y": [75000.0, 75000.0, 41000.0, 22400.0, 12200.0, 6680.0, 3650.0, 2000.0, 1090.0, 596.0, 325.0, 178.0, 178.0, 97.2, 29.0, 29.0, 8.66, 4.73, 0.001], "line": {"width": 0}, "hoverinfo": "skip", "showlegend": false},
+          {"type": "scatter", "name": "Web", "color": "green", "legendgroup": "Web", "table": false, "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0, 23700.0, 42200.0, 75000.0], "y": [841000.0, 460000.0, 460000.0, 251000.0, 137000.0, 75000.0, 41000.0, 22400.0, 12200.0, 6680.0, 3650.0, 2000.0, 1090.0, 596.0, 325.0, 178.0, 97.2, 53.1, 8.66], "fill": "tonexty", "showlegend": false},
+          {"type": "scatter", "name": "Web", "color": "green", "legendgroup": "Web", "x": [2.37, 4.22, 7.5, 13.3, 23.7, 42.2, 75.0, 133.0, 237.0, 422.0, 750.0, 1330.0, 2370.0, 4220.0, 7500.0, 13300.0, 23700.0, 42200.0, 75000.0], "y": [460000.0, 251000.0, 137000.0, 75000.0, 75000.0, 22400.0, 12200.0, 6680.0, 3650.0, 3650.0, 2000.0, 1090.0, 596.0, 325.0, 178.0, 97.2, 29.0, 15.8, 2.59]}
         ],
         "layout": {"xaxis": {"title": {"text": "Frequency (accesses per object, log scale)"}, "type": "log", "range": [0.3, 5.1], "tickvals": [1, 10, 100, 1000, 10000]}, "yaxis": {"title": {"text": "Median reuse interval (s)"}, "type": "log", "range": [-3.1, 6.1], "tickvals": [0.001, 0.1, 10, 1000, 100000]}}
       }
@@ -248,8 +248,8 @@ Where frequency *does* help is admission filtering: keeping out blocks that will
         "decimals": 3,
         "data": [
           {"type": "scatter", "name": "LLM prefix cache", "color": "red", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100, 150, 200], "y": [0.6942, 0.8869, 0.7851, 0.9227, 0.9229, 0.923, 0.9587, 0.9451, 0.9585, 0.9503, 0.9425, 0.9823, 0.9802, 0.9799, 0.989, 0.98, 0.9806, 0.9957, 0.9657, 0.9717, 0.9947]},
-          {"type": "scatter", "name": "Block storage", "color": "slate", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "y": [0.2467, 0.0414, 0.2713, 0.3054, 0.7345, 0.7183, 0.7723, 0.8244, 0.9164, 0.9326, 0.9301]},
-          {"type": "scatter", "name": "Web", "color": "blue", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100, 150, 200, 300, 500], "y": [0.4349, 0.6591, 0.7562, 0.8036, 0.8399, 0.8632, 0.8807, 0.8932, 0.904, 0.9129, 0.9259, 0.9393, 0.9526, 0.96, 0.9665, 0.9746, 0.9784, 0.9846, 0.9881, 0.992, 0.9935, 0.9947, 0.9976]}
+          {"type": "scatter", "name": "Block storage", "color": "blue", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "y": [0.2467, 0.0414, 0.2713, 0.3054, 0.7345, 0.7183, 0.7723, 0.8244, 0.9164, 0.9326, 0.9301]},
+          {"type": "scatter", "name": "Web", "color": "green", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100, 150, 200, 300, 500], "y": [0.4349, 0.6591, 0.7562, 0.8036, 0.8399, 0.8632, 0.8807, 0.8932, 0.904, 0.9129, 0.9259, 0.9393, 0.9526, 0.96, 0.9665, 0.9746, 0.9784, 0.9846, 0.9881, 0.992, 0.9935, 0.9947, 0.9976]}
         ],
         "layout": {"xaxis": {"title": {"text": "Frequency so far (accesses per object, log scale)"}, "type": "log", "range": [-0.05, 3.05], "tickvals": [1, 10, 100, 1000]}, "yaxis": {"title": {"text": "P(reused again)"}, "range": [0, 1.02], "dtick": 0.25}}
       }
@@ -274,14 +274,14 @@ Critically, serving engines can exploit this asymmetry because **cache residency
 
 ### A few sessions hold most of the bytes
 
-KV cache memory consumption is extraordinarily skewed across sessions:
+KV cache memory consumption is extraordinarily skewed across sessions, as [Figure 4](#fig-footprint) shows:
 - The **median session** consumes just 45 blocks (~0.07 GiB).
 - The **top 10% of sessions** consume **76.2%** of all KV bytes.
 - The **top 1% of sessions** consume **20.3%**, with the single largest session reaching 234 GiB.
 
 The vast majority of sessions are tiny and fleeting, while a heavy tail of extended agentic interactions consumes nearly the entire cache. This extreme concentration means the *granularity* an algorithm evicts in—whether it evicts individual blocks, contiguous chunks, or entire sessions—matters just as much as its eviction order.
 
-{{< diagram size="medium" caption="*Figure 4.* Share of all KV bytes held by the largest sessions on FreeInference, largest first. The dotted diagonal is what equally sized sessions would give: the top 1% of sessions hold 20.3% of all KV bytes, the top 5% hold 56.3%, and the top 10% hold 76.2%." >}}
+{{< diagram id="fig-footprint" size="medium" caption="*Figure 4.* Share of all KV bytes held by the largest sessions on FreeInference, largest first. The dotted diagonal is what equally sized sessions would give. The measured curve runs far above it: a few long agentic sessions hold most of the cache." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--red"></i>Measured</span>
   <span><i class="fig-key fig-key--dash fig-key--muted"></i>Equal-sized sessions</span>
@@ -314,9 +314,9 @@ The practical rule of thumb is simple: **keep LRU as your baseline, and add spec
 
 Quick-demotion algorithms like S3-FIFO isolate new items in a probationary buffer to prevent one-hit wonders from evicting reusable cache state. In LLM serving, however, this mechanism only pays off under a very specific condition: single-turn prompts are short, so a massive volume of them must arrive simultaneously before their cumulative footprint threatens cache capacity.
 
-In conversational traces like FreeInference and Chutes, that volume threshold is never reached. Quick demotion is neutral on FreeInference and actually hurts Chutes (costing 5.2 points of hit ratio at 48 GiB). It helps only when single-turn prompts overwhelmingly dominate the incoming traffic.
+In conversational traces like FreeInference and Chutes, that volume threshold is never reached. Quick demotion is neutral on FreeInference and actually hurts Chutes (costing 5.2 points of hit ratio at 48 GiB). It helps only when single-turn prompts overwhelmingly dominate the incoming traffic, as they do on the Qwen To-B trace in [Figure 5](#fig-quick-demotion).
 
-{{< diagram size="medium" caption="*Figure 5.* Block hit ratio on the Qwen To-B trace, where single-turn prompts dominate. Quick demotion is worth 8.8 points at 24 GiB and nothing at 1 TiB. Note the y axis starts at 0.35." >}}
+{{< diagram id="fig-quick-demotion" size="medium" caption="*Figure 5.* Block hit ratio on the Qwen To-B trace, where single-turn prompts dominate. This is the workload quick demotion was built for, and it pays only in the smallest cache. The y axis is truncated and starts at 0.35." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--box fig-key--red"></i>LRU</span>
   <span><i class="fig-key fig-key--box fig-key--green"></i>S3-FIFO</span>
@@ -348,7 +348,7 @@ Compute-aware eviction ranks blocks by what they cost to recompute rather than s
 
 We can compute the exact theoretical ceiling: the offline optimum is formulated as an integer linear program (ILP) over reuse intervals subject to cache capacity. **BeladyCompute** is an offline heuristic that evicts blocks with the lowest product of compute intensity and time until next access. **RandomCompute** is its practical online counterpart: it samples a handful of candidate blocks and evicts the one with the lowest ratio of compute intensity to idle time, avoiding the prohibitive overhead of scoring every block in memory.
 
-{{< diagram size="large" caption="*Figure 6.* Compute-savings ratio on FreeInference under the Qwen3-Coder-30B cost model. Belady is not optimal here: BeladyCompute and the ILP optimum are 12.6 and 13.7 points above it at 24 GiB. Note the y axis starts at 0.5." >}}
+{{< diagram id="fig-compute" size="large" caption="*Figure 6.* Compute-savings ratio on FreeInference under the Qwen3-Coder-30B cost model. Hit-optimal Belady falls well short of both compute-aware offline bars, so optimizing hits is not the same as optimizing compute. The y axis is truncated and starts at 0.5." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--box fig-key--red"></i>LRU</span>
   <span><i class="fig-key fig-key--box fig-key--amber"></i>RandomCompute</span>
@@ -376,13 +376,13 @@ We can compute the exact theoretical ceiling: the offline optimum is formulated 
 </figure>
 {{< /diagram >}}
 
-At 24 GiB on FreeInference, LRU achieves a compute-savings ratio of 0.533. RandomCompute reaches 0.638—beating LRU by 10.4 percentage points and even outperforming hit-optimal Belady (0.609). BeladyCompute reaches 0.735, closely tracking the theoretical offline optimum of 0.746. Compute-awareness buys up to 12.6 points of compute savings on FreeInference in constrained caches, though all configurations converge within 0.2 points at 1 TiB.
+[Figure 6](#fig-compute) puts them against LRU and hit-optimal Belady. At 24 GiB on FreeInference, LRU achieves a compute-savings ratio of 0.533. RandomCompute reaches 0.638—beating LRU by 10.4 percentage points and even outperforming hit-optimal Belady (0.609). BeladyCompute reaches 0.735, closely tracking the theoretical offline optimum of 0.746. Compute-awareness buys up to 12.6 points of compute savings on FreeInference in constrained caches, though all configurations converge within 0.2 points at 1 TiB.
 
 However, scoring blocks is only half the battle. Because sampled scoring evaluates blocks independently, it scatters evictions randomly across prefixes. At 24 GiB, block-granular RandomCompute leaves an average of 9.2 holes per request (and 143 holes at the 99th percentile), turning prefixes into Swiss cheese.
 
 **Partial-node eviction solves this fragmentation.** Instead of evicting isolated blocks, the engine selects a node and evicts a contiguous chunk of its first k blocks. This cuts holes by 8.7x while preserving virtually all compute savings (0.636 vs 0.638). Even better, because the missing recomputed segments have no interdependencies, their prefills can be batched efficiently in parallel. The chunk size k can be tuned directly to the engine's batch token budget.
 
-{{< diagram size="large" caption="*Figure 7.* End-to-end on an H200 with a 48 GiB cache, 10,000 requests from FreeInference. TTFT and throughput were measured in separate runs. Lower is better on the left, higher is better on the right." >}}
+{{< diagram id="fig-e2e" size="large" caption="*Figure 7.* End-to-end on an H200 with a 48 GiB cache and 10,000 requests from FreeInference. Lower is better on the left, higher is better on the right. TTFT and throughput were measured in separate runs." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--box fig-key--red"></i>LRU</span>
   <span><i class="fig-key fig-key--box fig-key--amber"></i>RandomCompute</span>
@@ -422,7 +422,7 @@ However, scoring blocks is only half the battle. Because sampled scoring evaluat
 </div>
 {{< /diagram >}}
 
-End-to-end benchmarks on real hardware confirm the severe penalty of prefix fragmentation. On an NVIDIA H200 GPU running vLLM with Qwen3-Coder-30B, a 48 GiB cache, and 10,000 FreeInference requests, block-granular RandomCompute completely collapsed: average TTFT surged to 5,241 ms (4.0x slower than LRU's 1,294 ms), and prefill throughput fell by nearly 4x (14,043 vs. 55,176 tokens/s).
+[Figure 7](#fig-e2e) confirms the severe penalty of prefix fragmentation on real hardware. On an NVIDIA H200 GPU running vLLM with Qwen3-Coder-30B, a 48 GiB cache, and 10,000 FreeInference requests, block-granular RandomCompute completely collapsed: average TTFT surged to 5,241 ms (4.0x slower than LRU's 1,294 ms), and prefill throughput fell by nearly 4x (14,043 vs. 55,176 tokens/s).
 
 PartialNode resolves this completely: it reduces average TTFT by 19.9% (down to 1,037 ms) and raises prefill throughput by 18.8% (up to 65,569 tokens/s) over LRU. While median TTFT slightly increases (from 112 ms to 171 ms), tail latency improves dramatically: 99th-percentile TTFT drops from 26.0 seconds down to 16.8 seconds.
 
