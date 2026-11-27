@@ -150,9 +150,9 @@ Prefix reuse comes primarily from the next turn of an active session. When a hum
 - **Lifetimes are strictly session-bounded:** The median session lasts 55 seconds, and 90% finish within 14 minutes. Once a session ends, its conversational blocks are never accessed again.
 - **Over half of all blocks are one-hit wonders:** 53.0% of unique blocks are accessed only once. Even for the blocks that are reused, 77.7% finish their entire lifecycle within 30 minutes.
 
-[Figure 2](#fig-timing) shows how far this is from traditional systems. In FreeInference trace, the 90th-percentile block lifetime is 33 minutes (2,000 seconds). On CloudPhysics block storage trace, it is 3.6 days; on Wikipedia web caching, it is 17.8 days. Reuse intervals also show the similar contrast: the 90th-percentile reuse interval is 65 seconds in prefix caching, versus 25 hours on Wikipedia and 3.6 days on block storage. 
+[Figure 2](#fig-timing) shows how different this is from traditional systems. The 90th-percentile block lifetime is just 33 minutes on FreeInference, compared to 3.6 days on CloudPhysics and 17.8 days on Wikipedia. Reuse intervals show the same contrast: 65 seconds in prefix caching, versus 25 hours on Wikipedia and 3.6 days on CloudPhysics. 
 
-Plain LRU works so well because recency is an almost perfect proxy for whether a session is currently alive.
+Plain LRU works very well because recency is an almost perfect signal for whether a session is currently alive.
 
 {{< diagram id="fig-timing" size="large" caption="*Figure 2.* Object lifetime and reuse interval as cumulative distributions, on the prefix cache, a block-storage trace and a web trace. Both prefix-cache curves sit two to three orders of magnitude to the left of the others, meaning that blocks are reused within seconds and die with their session. The lifetime curves start at the share of objects accessed exactly once." >}}
 <div class="fig-legend">
@@ -198,9 +198,9 @@ Plain LRU works so well because recency is an almost perfect proxy for whether a
 </div>
 {{< /diagram >}}
 
-**Takeaway:** Recency should be used as the primary eviction signal because reuse is paced by active sessions.
+**Takeaway:** Recency should be used as the primary eviction signal because reuse is paced by sessions.
 
-### Frequency measures the past, not the next turn
+### Frequency tracks session progress
 
 Frequency fails as an eviction ranking key because access counts measure past conversation length, not when the next turn will arrive. 
 
