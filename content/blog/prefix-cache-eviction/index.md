@@ -200,15 +200,15 @@ Plain LRU works very well because recency is an almost perfect signal for whethe
 
 **Takeaway:** Recency should be used as the primary eviction signal because reuse is paced by sessions.
 
-### Frequency tracks session progress
+### Frequency only tracks session progress
 
-Frequency fails as an eviction ranking key because access counts measure past conversation length, not when the next turn will arrive. 
+Frequency fails as an eviction ranking key because access counts only measure past conversation length, instead of when the next turn will arrive. 
 
-Because request arrivals are paced by human typing or tool execution, a block accessed 20 times is no more urgent than a block accessed 3 times—both are equally likely to be requested again in the next ten seconds. [Figure 3](#fig-frequency) measures this directly. In traditional web and storage workloads, higher frequency strongly predicts shorter reuse intervals (falling by five orders of magnitude on Wikipedia). In prefix caching, the median reuse interval is dead flat between 8.7 and 15.8 seconds across every frequency bin, from 2 accesses all the way to 13,000. LFU fails because it clings to blocks from long, completed sessions while evicting freshly active ones.
+Because request arrivals are paced by the session they belong to, a block accessed 20 times has no higher priority than a block accessed 3 times. In traditional web and storage workloads, higher frequency strongly predicts shorter reuse intervals, falling by five orders of magnitude on Wikipedia. In prefix caching, however, the median reuse interval is almost flat across every frequency bin ([Figure 3](#fig-frequency)). This explains why LFU collapses: it retains dead blocks from finished sessions while evicting live ones from active sessions.
 
-Where frequency *does* help is admission filtering: keeping out blocks that will never be reused. In FreeInference, the probability that a block is reused again jumps from 69.4% after its first access to 88.7% after its second, and stabilizes above 92% from four accesses onward. Frequency cannot tell you what to evict, but it can filter out transient, single-turn prompts before they consume valuable GPU memory.
+However, early frequency is a strong signal for whether a block will be reused at all, making it useful for admission filtering. In FreeInference, the probability that a block is reused again jumps from 69.4% after its first access to 88.7% after its second ([Figure 3](#fig-frequency)), cleanly separating single-turn requests from established multi-turn sessions.
 
-{{< diagram id="fig-frequency" size="large" caption="*Figure 3.* Median reuse interval against frequency, and the probability of another reuse against accesses so far. The prefix-cache interval is flat across every frequency bin while the web interval falls by five orders of magnitude, so an access count says nothing about when the next turn arrives. The three block-storage bins on the floor are that trace's one-second timestamp resolution." >}}
+{{< diagram id="fig-frequency" size="large" caption="*Figure 3.* Median reuse interval against frequency, and the probability of another reuse after a first and a second access. The prefix-cache interval is flat across every frequency bin while the web interval falls by five orders of magnitude, so an access count says nothing about when the next turn arrives. The three block-storage bins on the left panel's floor are that trace's one-second timestamp resolution." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--red"></i>LLM prefix cache</span>
   <span><i class="fig-key fig-key--blue"></i>Block storage</span>
@@ -240,46 +240,42 @@ Where frequency *does* help is admission filtering: keeping out blocks that will
   </figure>
   <figure class="fig-plot">
     <div class="fig-plot-title">Probability of another reuse</div>
-    <div class="fig-plot-sub">Given the accesses so far</div>
-    {{< plotly height="300" alt="Probability that an object is accessed again, against the number of accesses it has had so far, on a log x axis. For the LLM prefix cache the probability is 0.694 after one access and 0.887 after two, dips to 0.785 at three, and stays above 0.92 from four accesses onward. The web curve rises gradually from 0.435 after one access to 0.804 after four. The block-storage curve starts at 0.247, drops to 0.041 after two accesses, and rises unevenly after that." >}}
+    <div class="fig-plot-sub">After one and after two accesses</div>
+    {{< plotly height="300" alt="Grouped bars of the probability that an object is accessed again, for objects with one access so far and with two. On the LLM prefix cache the probability rises from 0.694 to 0.887. On the web trace it rises from 0.435 to 0.659. On block storage it falls from 0.247 to 0.041, the one trace where a second access makes another reuse less likely." >}}
       {
-        "table": false,
-        "unit": "",
         "decimals": 3,
+        "xname": "Accesses so far",
         "data": [
-          {"type": "scatter", "name": "LLM prefix cache", "color": "red", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100, 150, 200], "y": [0.6942, 0.8869, 0.7851, 0.9227, 0.9229, 0.923, 0.9587, 0.9451, 0.9585, 0.9503, 0.9425, 0.9823, 0.9802, 0.9799, 0.989, 0.98, 0.9806, 0.9957, 0.9657, 0.9717, 0.9947]},
-          {"type": "scatter", "name": "Block storage", "color": "blue", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "y": [0.2467, 0.0414, 0.2713, 0.3054, 0.7345, 0.7183, 0.7723, 0.8244, 0.9164, 0.9326, 0.9301]},
-          {"type": "scatter", "name": "Web", "color": "green", "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100, 150, 200, 300, 500], "y": [0.4349, 0.6591, 0.7562, 0.8036, 0.8399, 0.8632, 0.8807, 0.8932, 0.904, 0.9129, 0.9259, 0.9393, 0.9526, 0.96, 0.9665, 0.9746, 0.9784, 0.9846, 0.9881, 0.992, 0.9935, 0.9947, 0.9976]}
+          {"type": "bar", "name": "LLM prefix cache", "color": "red", "x": ["1", "2"], "y": [0.6942, 0.8869]},
+          {"type": "bar", "name": "Block storage", "color": "blue", "x": ["1", "2"], "y": [0.2467, 0.0414]},
+          {"type": "bar", "name": "Web", "color": "green", "x": ["1", "2"], "y": [0.4349, 0.6591]}
         ],
-        "layout": {"xaxis": {"title": {"text": "Frequency so far (accesses per object, log scale)"}, "type": "log", "range": [-0.05, 3.05], "tickvals": [1, 10, 100, 1000]}, "yaxis": {"title": {"text": "P(reused again)"}, "range": [0, 1.02], "dtick": 0.25}}
+        "layout": {"barmode": "group", "bargap": 0.3, "bargroupgap": 0.08, "xaxis": {"title": {"text": "Frequency so far (accesses per object)"}}, "yaxis": {"title": {"text": "P(reused again)"}, "range": [0, 1.02], "dtick": 0.25}}
       }
     {{< /plotly >}}
   </figure>
 </div>
 {{< /diagram >}}
 
-**Takeaway:** Frequency measures past session length and mispredicts future access timing.
+**Takeaway:** Frequency tracks past session progress rather than next-turn timing, so it fails for eviction ranking. Instead, it works best as an admission filter to keep out transient prompts.
 
-### Misses do not all cost the same
+### Not all misses cost the same
 
-Hit ratio assumes every cache miss costs the same. In LLM prefix caching, that assumption is fundamentally broken.
+Hit ratio treats every cache miss as equal, which breaks down for LLM prefix caching.
 
-Because attention scales with sequence length, deeper tokens cost far more compute to prefill than shallow ones. Recomputing a block at token position 60,000 requires attending across the entire preceding context; recomputing a block at position 100 costs almost nothing. As a result, two eviction policies with identical hit ratios can produce vastly different GPU compute requirements and Time to First Token (TTFT).
+Because full attention attends to every preceding token, recomputing a block deep in a prompt takes far more work than recomputing an equally sized block near the start. On Qwen3-Coder-30B, recomputing 8K tokens after a cached 64K-token prefix takes nearly seven times the FLOPs of computing 8K tokens from scratch. As a result, two eviction policies with the same hit ratio can produce very different prefill compute and Time to First Token (TTFT).
 
-To capture this, we evaluate eviction using the **compute-savings ratio**: the TFLOPs saved by cache hits divided by total prefill TFLOPs (modeled on Qwen3-Coder-30B). Standard hit ratio is merely the special case where every block costs the same. Under compute savings, classical hit-optimal Belady is no longer optimal.
+To capture that difference, we evaluate policies with the **compute-savings ratio**, defined as the TFLOPs saved by cache hits divided by total prefill TFLOPs under a Qwen3-Coder-30B cost model. Standard hit ratio is just the special case where every block has unit cost. Once block costs vary, hit-optimal Belady is no longer optimal.
 
-Critically, serving engines can exploit this asymmetry because **cache residency is decoupled from prefix matching**. A cached block is reusable as long as its token sequence matches the prompt. If an eviction policy drops blocks from the *middle* of a prefix, the engine only needs to recompute the missing gap; deeper cached blocks after the gap remain valid hits. Eviction does not need to prune strictly from the tail—the cache can intentionally retain deep, expensive blocks while sacrificing cheap, shallow ones.
+Serving engines can exploit this cost gap because cache residency is decoupled from prefix matching. Any cached block can be reused as long as the prompt shares its entire preceding token sequence. If an eviction policy drops blocks from the middle of a prefix, the engine only recomputes that missing gap, while deeper cached blocks after it remain hits. Eviction therefore does not have to prune from the tail, so a cache can keep deep, expensive blocks and drop shallow, cheap ones.
 
-**Takeaway:** Recomputation cost grows with prefix depth, and middle gaps can be recomputed while deeper cached blocks stay hits.
+**Takeaway:** Because recompute cost grows with prefix depth and deeper cached blocks stay hits across middle gaps, caches can trade cheap shallow blocks to protect expensive deep ones.
 
 ### A few sessions hold most of the bytes
 
-KV cache memory consumption is extraordinarily skewed across sessions, as [Figure 4](#fig-footprint) shows:
-- The **median session** consumes just 45 blocks (~0.07 GiB).
-- The **top 10% of sessions** consume **76.2%** of all KV bytes.
-- The **top 1% of sessions** consume **20.3%**, with the single largest session reaching 234 GiB.
+Session memory footprints vary by orders of magnitude ([Figure 4](#fig-footprint)). While the median session takes only 0.07 GiB, the top 10% of sessions hold 76.2% of all KV bytes, and the largest single session reaches 234 GiB.
 
-The vast majority of sessions are tiny and fleeting, while a heavy tail of extended agentic interactions consumes nearly the entire cache. This extreme concentration means the *granularity* an algorithm evicts in—whether it evicts individual blocks, contiguous chunks, or entire sessions—matters just as much as its eviction order.
+Most sessions occupy almost nothing, while a small tail of long agentic runs fills most of the cache. A single large session can easily exceed a GPU's entire KV cache budget.
 
 {{< diagram id="fig-footprint" size="medium" caption="*Figure 4.* Share of all KV bytes held by the largest sessions on FreeInference, largest first. The dotted diagonal is what equally sized sessions would give. The measured curve runs far above it: a few long agentic sessions hold most of the cache." >}}
 <div class="fig-legend">
@@ -302,19 +298,17 @@ The vast majority of sessions are tiny and fleeting, while a heavy tail of exten
 </figure>
 {{< /diagram >}}
 
-**Takeaway:** A small fraction of sessions holds most of the cached bytes, so the unit an algorithm evicts in matters as much as the order it evicts in.
+**Takeaway:** Because a few sessions hold most of the cached bytes, tight caches must trim them at finer granularity rather than evicting whole sessions at once.
 
 ## What actually helps
 
-Plain recency misses three specific workload dynamics: transient single-turn prompts that waste space, prefix depth asymmetries where misses cost different amounts of compute, and extreme footprint skew across sessions. 
+Plain recency ignores three workload realities, namely floods of transient single-turn prompts, depth-dependent recompute costs, and heavy-tailed session footprints. Rather than replacing LRU, serving systems should keep it as the baseline and add targeted fixes only for the conditions a deployment actually sees.
 
-The practical rule of thumb is simple: **keep LRU as your baseline, and add specialized mechanisms only when your specific serving workload exhibits these conditions.**
+### Quick demotion helps only under one-hit floods
 
-### Quick demotion, when one-hit prompts flood the cache
+Quick-demotion policies such as S3-FIFO isolate new blocks in a small probationary buffer so one-hit prompts cannot flush useful state. Because single-turn prompts are short, though, they only threaten cache capacity when they arrive in overwhelming volume.
 
-Quick-demotion algorithms like S3-FIFO isolate new items in a probationary buffer to prevent one-hit wonders from evicting reusable cache state. In LLM serving, however, this mechanism only pays off under a very specific condition: single-turn prompts are short, so a massive volume of them must arrive simultaneously before their cumulative footprint threatens cache capacity.
-
-In conversational traces like FreeInference and Chutes, that volume threshold is never reached. Quick demotion is neutral on FreeInference and actually hurts Chutes (costing 5.2 points of hit ratio at 48 GiB). It helps only when single-turn prompts overwhelmingly dominate the incoming traffic, as they do on the Qwen To-B trace in [Figure 5](#fig-quick-demotion).
+On FreeInference and Chutes, that threshold is never reached. Quick demotion breaks roughly even on FreeInference and actually loses hit ratio on Chutes. It pays off only when transient prompts dominate incoming traffic in a tight cache, as seen on the Qwen To-B trace ([Figure 5](#fig-quick-demotion)).
 
 {{< diagram id="fig-quick-demotion" size="medium" caption="*Figure 5.* Block hit ratio on the Qwen To-B trace, where single-turn prompts dominate. This is the workload quick demotion was built for, and it pays only in the smallest cache. The y axis is truncated and starts at 0.35." >}}
 <div class="fig-legend">
@@ -338,15 +332,15 @@ In conversational traces like FreeInference and Chutes, that volume threshold is
 </figure>
 {{< /diagram >}}
 
-On the single-turn dominated Qwen To-B trace at 24 GiB, quick demotion clearly pays off: LRU achieves a 40.3% hit ratio, while S3-FIFO and ARC reach 49.2% and 49.1%—an 8.8 percentage-point gain. S3-FIFO wins here because transient prompts arrive fast enough to flush active multi-turn sessions under plain LRU. At 1 TiB, ample capacity eliminates this cache pressure, and all three algorithms converge within 0.4 points of each other.
+At 24 GiB on Qwen To-B, S3-FIFO and ARC beat LRU by nearly 9 points (0.49 vs. 0.40). Here, transient prompts arrive fast enough to push active multi-turn prefixes out of a plain LRU queue. Once capacity reaches 1 TiB, that pressure disappears and all three algorithms converge.
 
-**Takeaway:** Quick demotion delivers gains only when high volumes of short, single-turn prompts threaten to displace active multi-turn prefixes in small caches.
+**Takeaway:** Quick demotion pays off only when a heavy stream of short, single-turn prompts threatens to flush active multi-turn prefixes from a small cache.
 
-### Compute-aware eviction, in contiguous chunks
+### Compute-aware eviction requires contiguous chunks
 
-Compute-aware eviction ranks blocks by what they cost to recompute rather than simply whether they hit. 
+Compute-aware eviction ranks blocks by what they cost to recompute rather than simply whether they hit.
 
-We can compute the exact theoretical ceiling: the offline optimum is formulated as an integer linear program (ILP) over reuse intervals subject to cache capacity. **BeladyCompute** is an offline heuristic that evicts blocks with the lowest product of compute intensity and time until next access. **RandomCompute** is its practical online counterpart: it samples a handful of candidate blocks and evicts the one with the lowest ratio of compute intensity to idle time, avoiding the prohibitive overhead of scoring every block in memory.
+We bound the theoretical ceiling by framing eviction as an integer linear program (ILP) over reuse intervals. Because solving the ILP directly is expensive, **BeladyCompute** provides a fast offline approximation that weights each block's time until next access against its recompute cost. Its online counterpart, **RandomCompute**, samples a small set of cached blocks and evicts the one with the lowest ratio of compute intensity to idle time, targeting cheap, long-idle blocks without scoring the entire cache.
 
 {{< diagram id="fig-compute" size="large" caption="*Figure 6.* Compute-savings ratio on FreeInference under the Qwen3-Coder-30B cost model. Hit-optimal Belady falls well short of both compute-aware offline bars, so optimizing hits is not the same as optimizing compute. The y axis is truncated and starts at 0.5." >}}
 <div class="fig-legend">
@@ -376,11 +370,11 @@ We can compute the exact theoretical ceiling: the offline optimum is formulated 
 </figure>
 {{< /diagram >}}
 
-[Figure 6](#fig-compute) puts them against LRU and hit-optimal Belady. At 24 GiB on FreeInference, LRU achieves a compute-savings ratio of 0.533. RandomCompute reaches 0.638—beating LRU by 10.4 percentage points and even outperforming hit-optimal Belady (0.609). BeladyCompute reaches 0.735, closely tracking the theoretical offline optimum of 0.746. Compute-awareness buys up to 12.6 points of compute savings on FreeInference in constrained caches, though all configurations converge within 0.2 points at 1 TiB.
+At 24 GiB on FreeInference, RandomCompute beats LRU by 10.4 points (0.638 vs. 0.533) and even surpasses hit-optimal Belady ([Figure 6](#fig-compute)). Meanwhile, BeladyCompute tracks the ILP offline optimum within about a point, showing a 12.6-point potential gain over standard Belady. Across the other five traces we tested, however, that gap is at most 1.1 points, and at 1 TiB all policies converge.
 
-However, scoring blocks is only half the battle. Because sampled scoring evaluates blocks independently, it scatters evictions randomly across prefixes. At 24 GiB, block-granular RandomCompute leaves an average of 9.2 holes per request (and 143 holes at the 99th percentile), turning prefixes into Swiss cheese.
+Scoring alone is only half the story, because evicting individual blocks fragments prefixes across memory. At 24 GiB on FreeInference, block-granular RandomCompute leaves an average of over 9 holes per request, and up to 143 at the 99th percentile.
 
-**Partial-node eviction solves this fragmentation.** Instead of evicting isolated blocks, the engine selects a node and evicts a contiguous chunk of its first k blocks. This cuts holes by 8.7x while preserving virtually all compute savings (0.636 vs 0.638). Even better, because the missing recomputed segments have no interdependencies, their prefills can be batched efficiently in parallel. The chunk size k can be tuned directly to the engine's batch token budget.
+**Partial-node eviction** fixes this fragmentation. Instead of dropping isolated blocks, the engine picks a prefix-tree node and evicts its first *k* contiguous blocks. That cuts the average hole count by 8.7x while keeping compute savings virtually unchanged. Because those missing segments have no dependencies on one another, the engine can batch their prefills in parallel and size *k* to match its batching token budget.
 
 {{< diagram id="fig-e2e" size="large" caption="*Figure 7.* End-to-end on an H200 with a 48 GiB cache and 10,000 requests from FreeInference. Lower is better on the left, higher is better on the right. TTFT and throughput were measured in separate runs." >}}
 <div class="fig-legend">
@@ -422,25 +416,25 @@ However, scoring blocks is only half the battle. Because sampled scoring evaluat
 </div>
 {{< /diagram >}}
 
-[Figure 7](#fig-e2e) confirms the severe penalty of prefix fragmentation on real hardware. On an NVIDIA H200 GPU running vLLM with Qwen3-Coder-30B, a 48 GiB cache, and 10,000 FreeInference requests, block-granular RandomCompute completely collapsed: average TTFT surged to 5,241 ms (4.0x slower than LRU's 1,294 ms), and prefill throughput fell by nearly 4x (14,043 vs. 55,176 tokens/s).
+Real-hardware runs on an NVIDIA H200 GPU running vLLM with Qwen3-Coder-30B and a 48 GiB cache show how costly that fragmentation is ([Figure 7](#fig-e2e)). Across 10,000 FreeInference requests, block-granular RandomCompute made average TTFT 4.0x slower than LRU and cut prefill throughput by 3.9x.
 
-PartialNode resolves this completely: it reduces average TTFT by 19.9% (down to 1,037 ms) and raises prefill throughput by 18.8% (up to 65,569 tokens/s) over LRU. While median TTFT slightly increases (from 112 ms to 171 ms), tail latency improves dramatically: 99th-percentile TTFT drops from 26.0 seconds down to 16.8 seconds.
+Partial-node eviction eliminates that fragmentation penalty. Compared to LRU, it cuts average TTFT by 19.9% and raises prefill throughput by 18.8%. Although median TTFT increases slightly from 112 ms to 171 ms because shallow blocks are recomputed, 99th-percentile TTFT drops from 26.0 seconds to 16.8 seconds.
 
-**Takeaway:** Ranking blocks by recompute cost beats hit-optimal eviction on long sequences, but only when the blocks it drops are contiguous: scattered evictions fragment prefixes and cost more in throughput and tail latency than the scoring saves.
+**Takeaway:** Ranking blocks by recompute cost beats hit-optimal eviction on long sequences, but only when evictions happen in contiguous chunks, because scattered block drops fragment prefixes and erase the savings.
 
-### Match granularity to the memory tier
+### Match eviction granularity to the memory tier
 
-Partial-node eviction demonstrates that evictions must be contiguous. This shifts the central systems question from *how to rank* to *what unit to evict*.
+Once evictions must be contiguous, the design question shifts from how to rank blocks to what unit to evict.
 
-Tracking fine-grained 16-token blocks incurs enormous metadata overhead at cluster scale: a 12 TiB secondary memory pool holds over 8.4 million blocks. Evicting at the granularity of entire sessions would eliminate this metadata tracking, but its viability depends entirely on the memory tier:
-- **In GPU HBM, session-level eviction fails.** Because session footprints are heavily skewed, an engine cannot partially trim oversized sessions. Worse, dropping an entire session purges shared system prompts relied upon by other active users. At 24 GiB, session-level eviction degrades LRU's hit ratio by 10.5 points and slashes RandomCompute's savings by 18.7 points.
-- **In global secondary pools, session-level eviction is virtually free.** Large multi-terabyte pools easily absorb huge sessions without eviction thrashing. This is why production pool architectures like Mooncake and LMCache operate on much coarser chunks (256 to 512 tokens, 16–32x larger than an HBM block) to keep metadata overhead negligible.
+At cluster scale, tracking every 16-token block creates heavy metadata overhead, since a 12 TiB pool holds 8.4 million blocks. Production pool systems such as Mooncake and LMCache already group blocks into 256- to 512-token chunks to cut that bookkeeping. Evicting whole sessions at once shrinks metadata even further, though whether it works depends on the memory tier.
+- **GPU HBM requires block-level eviction.** Because session footprints are heavily skewed, dropping an entire session forces an all-or-nothing choice on giant conversations and evicts shared system prompts still needed by other active sessions. At 24 GiB, session-level eviction costs LRU 10.5 points of hit ratio and RandomCompute 18.7 points of compute savings, though the penalty shrinks quickly as capacity grows.
+- **Global memory pools can use session-level eviction.** Large secondary pools absorb giant sessions easily, so the performance gap between block-level and session-level eviction becomes negligible.
 
-**Takeaway:** Use fine-grained contiguous block eviction in GPU HBM to avoid eviction penalties on skewed session footprints, and use coarse eviction in secondary pools to eliminate metadata overhead.
+**Takeaway:** Use block-level eviction in tight GPU HBM to trim large sessions without dropping shared prefixes, and consider coarse or session-level eviction only in large secondary pools to save metadata.
 
 ## Summary
 
-These findings define a straightforward decision path for LLM serving stacks:
+These findings suggest a modular recipe for LLM serving caches. Keep LRU as the baseline, and enable extra mechanisms only when your workload calls for them.
 
 | Start with | Add | When |
 | --- | --- | --- |
@@ -449,7 +443,7 @@ These findings define a straightforward decision path for LLM serving stacks:
 | | **Compute-aware eviction** (PartialNode RandomCompute) | When sequences are long and per-block recompute cost varies. Test it by running Belady against BeladyCompute on a trace sample. Evict contiguous chunks rather than sampled blocks: that half is required, not optional. |
 | | **Session-level eviction** | Only in a large pool, where it costs nothing and saves metadata. Never in HBM. |
 
-If running quick demotion and compute-awareness together, apply compute-aware scoring to the main cache only. Scoring blocks by compute intensity inside the admission queue evicts shallow blocks before they have had a chance to prove themselves.
+When combining quick demotion with compute-aware eviction, apply compute-aware scoring only to the main cache. Scoring blocks by compute intensity inside the probationary queue evicts cheap, shallow blocks before they ever have a chance to earn a second hit.
 
 ## Traces and simulator
 
@@ -457,4 +451,4 @@ If running quick demotion and compute-awareness together, apply compute-aware sc
 - **Traces:** [huggingface.co/datasets/harvardMadsys/2026_prefixcache](https://huggingface.co/datasets/harvardMadsys/2026_prefixcache) (CC BY 4.0), as `freeinference.lcp.zst` and `chutes.lcp.zst`
 - **Paper:** [When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse](https://arxiv.org/abs/2609.28870)
 
-These traces provide per-block identities scoped across sessions—a critical requirement for prefix cache eviction research that previous public datasets lacked. We encourage the systems and ML community to experiment with them and share their findings.
+Both traces include global per-block identities across sessions alongside multi-turn agentic traffic, which existing public datasets lacked. Both the traces and PrefixSim are open source, and we welcome feedback from anyone building or testing new policies on them.
