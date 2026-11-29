@@ -4,7 +4,7 @@ date = 2026-06-19T10:00:00-04:00
 eventTime = 2026-06-22T12:30:00-04:00
 speaker = 'Ori Rottenstreich (Technion)'
 location = "SEC 2.122 & 2.123"
-summary = "Hash-based data structures such as Bloom filters are widely used in network systems for a wide range of tasks. In this talk, Ori will overview several recent designs that expand and enhance their utility across multiple domains such as data synchronization among peers, blockchain networks and machine learning pipelines. The talk is based on recent papers from Sigmetrics, TNSM, AFT and APNET."
+summary = "Hash-based data structures such as Bloom filters are widely used in network systems for a wide range of tasks. In this talk, Ori Rottenstreich will overview several recent designs that expand and enhance their utility across multiple domains such as data synchronization among peers, blockchain networks and machine learning pipelines. The talk is based on recent papers from Sigmetrics, TNSM, AFT and APNET."
 draft = false
 +++
 

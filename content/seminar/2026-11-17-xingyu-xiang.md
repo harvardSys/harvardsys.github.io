@@ -4,7 +4,7 @@ date = 2026-11-15T22:00:00-05:00
 eventTime = 2026-11-17T12:45:00-05:00
 speaker = 'Xingyu Xiang (Harvard University)'
 location = "SEC 4.307 & 4.308"
-summary = "KV cache fetching is increasingly bottlenecked by network bandwidth, and decompressing compressed caches on the host either interferes with model computation or limits throughput. Xingyu will present ShadowServe, which offloads KV cache fetching and decompression to the SmartNIC, improving peak inference throughput by up to 1.42x."
+summary = "KV cache fetching is increasingly bottlenecked by network bandwidth, and decompressing compressed caches on the host either interferes with model computation or limits throughput. Xingyu Xiang will present ShadowServe, which offloads KV cache fetching and decompression to the SmartNIC, improving peak inference throughput by up to 1.42x."
 draft = false
 +++
 

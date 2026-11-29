@@ -4,7 +4,7 @@ date = 2026-10-02T21:00:00-04:00
 eventTime = 2026-10-06T12:45:00-04:00
 speaker = 'Xuanlin Jiang (Harvard University)'
 location = "SEC 4.307 & 4.308"
-summary = "Weight transfer, the propagation of updated parameters from trainers to rollout generators, is becoming a key bottleneck in RL systems for LLMs, and existing solutions perform poorly or lack support across diverse layouts and synchronization modes. Xuanlin will present WeightBridge, a library that automatically maps trainer and rollout weight layouts to plan redundancy-free, load-balanced transfers, reducing average GPU stall time by up to 42× over a state-of-the-art open-source RL framework."
+summary = "Weight transfer, the propagation of updated parameters from trainers to rollout generators, is becoming a key bottleneck in RL systems for LLMs, and existing solutions perform poorly or lack support across diverse layouts and synchronization modes. Xuanlin Jiang will present WeightBridge, a library that automatically maps trainer and rollout weight layouts to plan redundancy-free, load-balanced transfers, reducing average GPU stall time by up to 42× over a state-of-the-art open-source RL framework."
 draft = false
 +++
 

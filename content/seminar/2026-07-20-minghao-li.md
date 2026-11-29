@@ -4,7 +4,7 @@ date = 2026-07-17T12:00:00-04:00
 eventTime = 2026-07-20T12:30:00-04:00
 speaker = 'Minghao Li (Harvard University)'
 location = "SEC 2.122 & 2.123"
-summary = "As ML training scales across racks, data-center buildings, regions, and even federated clients, periodic synchronization leaves compute idle and prolongs iterations. Minghao will argue for network-aware co-design---jointly optimizing algorithms, parallelism and pipeline strategies, and heterogeneity handling---and present THC, ScaleAcross Explorer, and FIELDING as works that cut synchronization costs across increasingly large deployments."
+summary = "As ML training scales across racks, data-center buildings, regions, and even federated clients, periodic synchronization leaves compute idle and prolongs iterations. Minghao Li will argue for network-aware co-design---jointly optimizing algorithms, parallelism and pipeline strategies, and heterogeneity handling---and present THC, ScaleAcross Explorer, and FIELDING as works that cut synchronization costs across increasingly large deployments."
 draft = false
 +++
 

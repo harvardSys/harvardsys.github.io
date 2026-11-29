@@ -4,7 +4,7 @@ date = 2026-06-29T23:30:00-04:00
 eventTime = 2026-07-06T12:30:00-04:00
 speaker = 'Youliang Huang (Boston University)'
 location = "SEC 2.122 & 2.123"
-summary = "Performance issues in large software systems are often driven by application-defined resources like buffer pools and caches, which remain hidden from system-level metrics and are notoriously difficult to diagnose with standard profilers. Youliang will introduce gigiprofiler, a tool that combines LLM-based semantic inference with static analysis to uncover these bottlenecks, and share practical insights on leveraging large language models for program analysis."
+summary = "Performance issues in large software systems are often driven by application-defined resources like buffer pools and caches, which remain hidden from system-level metrics and are notoriously difficult to diagnose with standard profilers. Youliang Huang will introduce gigiprofiler, a tool that combines LLM-based semantic inference with static analysis to uncover these bottlenecks, and share practical insights on leveraging large language models for program analysis."
 draft = false
 +++
 

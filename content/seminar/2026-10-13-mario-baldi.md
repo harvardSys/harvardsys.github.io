@@ -4,7 +4,7 @@ date = 2026-10-08T10:00:00-04:00
 eventTime = 2026-10-13T12:45:00-04:00
 speaker = 'Mario Baldi (NVIDIA)'
 location = "SEC 4.307 & 4.308"
-summary = "Distributed AI workloads use the network in unique ways, so traditional networking solutions are poorly suited to interconnecting the massive number of processors in AI training and inference clusters. Mario will analyze these networking requirements and describe the architectures and standard protocol stacks built for scale-out and scale-up AI clusters, concluding with how they come together in a commercial solution."
+summary = "Distributed AI workloads use the network in unique ways, so traditional networking solutions are poorly suited to interconnecting the massive number of processors in AI training and inference clusters. Mario Baldi will analyze these networking requirements and describe the architectures and standard protocol stacks built for scale-out and scale-up AI clusters, concluding with how they come together in a commercial solution."
 draft = false
 +++
 

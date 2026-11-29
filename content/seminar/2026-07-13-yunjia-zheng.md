@@ -4,7 +4,7 @@ date = 2026-07-13T12:00:00-04:00
 eventTime = 2026-07-13T12:30:00-04:00
 speaker = 'Yunjia Zheng (Harvard University)'
 location = "SEC 2.122 & 2.123"
-summary = "Many workloads, such as repeated scans and LSM-tree compaction, access groups of objects in similar orders, forming access loops that several cache eviction algorithms handle well---though it remains unclear what makes them effective. Yunjia will distill the structural features behind this efficiency into portable eviction gadgets that can be plugged into existing policies, and show that these features also improve cache stability by reducing miss-ratio anomalies and cliffs."
+summary = "Many workloads, such as repeated scans and LSM-tree compaction, access groups of objects in similar orders, forming access loops that several cache eviction algorithms handle well---though it remains unclear what makes them effective. Yunjia Zheng will distill the structural features behind this efficiency into portable eviction gadgets that can be plugged into existing policies, and show that these features also improve cache stability by reducing miss-ratio anomalies and cliffs."
 draft = false
 +++
 

@@ -4,7 +4,7 @@ date = 2026-08-10T10:00:00-04:00
 eventTime = 2026-08-10T12:30:00-04:00
 speaker = 'Zishen Wan (Harvard University)'
 location = "SEC 2.122 & 2.123"
-summary = "As AI evolves from individual models into dynamic, autonomous systems, it poses new challenges for computer architecture while also becoming capable of joining the design process itself. Zishen will present work toward AI-native computing systems from two directions: cross-layer co-design for physical and neuro-symbolic AI, and AI agents that reason about, evaluate, and design computer architectures."
+summary = "As AI evolves from individual models into dynamic, autonomous systems, it poses new challenges for computer architecture while also becoming capable of joining the design process itself. Zishen Wan will present work toward AI-native computing systems from two directions: cross-layer co-design for physical and neuro-symbolic AI, and AI agents that reason about, evaluate, and design computer architectures."
 draft = false
 +++
 

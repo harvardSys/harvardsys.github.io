@@ -4,7 +4,7 @@ date = 2026-10-30T15:00:00-04:00
 eventTime = 2026-11-03T12:45:00-05:00
 speaker = 'Kostis Kaffes (Columbia University)'
 location = "SEC 4.307 & 4.308"
-summary = "AI agents are automating the design-and-evaluate loop of systems research while also emerging as a new workload with new requirements. Kostis will argue for an optimistic reading of this shift, presenting TuxBot for LLM-driven Linux tuning and speculative actions for cutting the latency of agent workflows."
+summary = "AI agents are automating the design-and-evaluate loop of systems research while also emerging as a new workload with new requirements. Kostis Kaffes will argue for an optimistic reading of this shift, presenting TuxBot for LLM-driven Linux tuning and speculative actions for cutting the latency of agent workflows."
 draft = false
 +++
 

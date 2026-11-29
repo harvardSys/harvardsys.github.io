@@ -4,7 +4,7 @@ date = 2026-09-11T17:00:00-04:00
 eventTime = 2026-09-17T12:45:00-04:00
 speaker = 'Haoda Wang (Columbia University)'
 location = "SEC 4.307 & 4.308"
-summary = "Cheap launches have moved satellites from a few expensive fault-tolerant high-orbit craft to constellations of commodity SmallSats, but flight software still carries the ad-hoc infrastructure built for one-off missions. Haoda will present Orbital, which derives tight worst-case execution time bounds for hard real-time multi-tenant scheduling, and Radshield, a programming model that replicates execution to protect commodity hardware from radiation-induced silent data corruption."
+summary = "Cheap launches have moved satellites from a few expensive fault-tolerant high-orbit craft to constellations of commodity SmallSats, but flight software still carries the ad-hoc infrastructure built for one-off missions. Haoda Wang will present Orbital, which derives tight worst-case execution time bounds for hard real-time multi-tenant scheduling, and Radshield, a programming model that replicates execution to protect commodity hardware from radiation-induced silent data corruption."
 draft = false
 +++
 

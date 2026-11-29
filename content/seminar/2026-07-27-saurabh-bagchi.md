@@ -4,7 +4,7 @@ date = 2026-07-23T17:00:00-04:00
 eventTime = 2026-07-27T12:30:00-04:00
 speaker = 'Saurabh Bagchi (Purdue University)'
 location = "SEC 2.122 & 2.123"
-summary = "Saurabh will examine both sides of AI's effect on the reliability and security of computing systems---a foe when it complicates reasoning about probabilistic programs and enables phishing at scale, a friend when it powers causal root-cause diagnosis and automatic vulnerability patching---and highlight recent work from the NSF Center Chorus on streaming ML with probabilistic accuracy guarantees and secure decentralized ML."
+summary = "Saurabh Bagchi will examine both sides of AI's effect on the reliability and security of computing systems---a foe when it complicates reasoning about probabilistic programs and enables phishing at scale, a friend when it powers causal root-cause diagnosis and automatic vulnerability patching---and highlight recent work from the NSF Center Chorus on streaming ML with probabilistic accuracy guarantees and secure decentralized ML."
 draft = false
 +++
 

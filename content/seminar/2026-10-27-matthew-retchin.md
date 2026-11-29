@@ -4,7 +4,7 @@ date = 2026-10-23T20:00:00-04:00
 eventTime = 2026-10-27T12:45:00-04:00
 speaker = 'Matthew Retchin (Harvard University)'
 location = "SEC 4.307 & 4.308"
-summary = "Humans naturally reason about relations such as cause and effect, and this reasoning is both bidirectional and compositional. Matthew will present energy-based relational programming, a purely neural framework that represents each relation with a smoothed energy function and composes them zero-shot at query time to solve reasoning problems."
+summary = "Humans naturally reason about relations such as cause and effect, and this reasoning is both bidirectional and compositional. Matthew Retchin will present energy-based relational programming, a purely neural framework that represents each relation with a smoothed energy function and composes them zero-shot at query time to solve reasoning problems."
 draft = false
 +++
 

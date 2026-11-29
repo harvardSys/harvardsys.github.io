@@ -4,7 +4,7 @@ date = 2026-09-04T18:00:00-04:00
 eventTime = 2026-09-08T12:45:00-04:00
 speaker = 'Anshvardhan Shetty (Imperial College London)'
 location = "SEC 4.307 & 4.308"
-summary = "Long agentic sessions make the KV cache the dominant memory cost in LLM serving, and flash offers capacity HBM cannot, but every block written spends a fraction of the drive's lifetime, so a flash tier needs an admission policy and not only an eviction policy. Anshvardhan will present a study of that one-shot admission decision on a 222-day production trace of agentic coding traffic, including a learned prefill-time scorer and a two-tier implementation inside vLLM."
+summary = "Long agentic sessions make the KV cache the dominant memory cost in LLM serving, and flash offers capacity HBM cannot, but every block written spends a fraction of the drive's lifetime, so a flash tier needs an admission policy and not only an eviction policy. Anshvardhan Shetty will present a study of that one-shot admission decision on a 222-day production trace of agentic coding traffic, including a learned prefill-time scorer and a two-tier implementation inside vLLM."
 draft = false
 +++
 

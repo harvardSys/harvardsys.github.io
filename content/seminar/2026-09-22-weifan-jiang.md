@@ -4,7 +4,7 @@ date = 2026-09-21T15:00:00-04:00
 eventTime = 2026-09-22T12:45:00-04:00
 speaker = 'Weifan Jiang (Harvard University)'
 location = "SEC 4.307 & 4.308"
-summary = "Speculative decoding accelerates LLM inference with a lightweight draft model, but block diffusion drafters pay per-request memory and KV-write overhead for a separate drafter-side KV cache that grows with concurrency. Weifan will present H-Spec, a hybrid Mamba-attention parallel drafter that reuses target KVs in place and injects target hidden states only at the last input position, removing the drafter-side cache while preserving draft quality."
+summary = "Speculative decoding accelerates LLM inference with a lightweight draft model, but block diffusion drafters pay per-request memory and KV-write overhead for a separate drafter-side KV cache that grows with concurrency. Weifan Jiang will present H-Spec, a hybrid Mamba-attention parallel drafter that reuses target KVs in place and injects target hidden states only at the last input position, removing the drafter-side cache while preserving draft quality."
 draft = false
 +++
 

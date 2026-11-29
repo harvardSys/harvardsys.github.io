@@ -4,7 +4,7 @@ date = 2026-05-15T10:00:00-04:00
 eventTime = 2026-05-18T12:30:00-04:00
 speaker = 'Yuliang Li (Google)'
 location = "SEC 2.122 & 2.123"
-summary = "Achieving the sub-10ns clock synchronization required by cloud-based financial exchanges is increasingly difficult because existing methods are often vulnerable to jitter, drift, and the complexities of large-scale network paths. Yuliang will showcase Firefly, a software-driven system that leverages a distributed consensus algorithm and a novel layered synchronization technique to provide resilient, high-precision time alignment across modern datacenters."
+summary = "Achieving the sub-10ns clock synchronization required by cloud-based financial exchanges is increasingly difficult because existing methods are often vulnerable to jitter, drift, and the complexities of large-scale network paths. Yuliang Li will showcase Firefly, a software-driven system that leverages a distributed consensus algorithm and a novel layered synchronization technique to provide resilient, high-precision time alignment across modern datacenters."
 draft = false
 +++
 

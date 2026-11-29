@@ -4,7 +4,7 @@ date = 2026-06-23T17:00:00-04:00
 eventTime = 2026-06-29T12:30:00-04:00
 speaker = 'William Nixon (University of Chicago)'
 location = "SEC 2.122 & 2.123"
-summary = "Designing effective modern LLM serving systems requires an understanding of realistic workloads, but capturing the complexity of today's diverse applications is difficult using only short traces or synthetic datasets. William will share insights from a comprehensive one-year production trace of billions of LLM requests, exploring how these workloads evolve and detailing key systems implications for prefix caching and load balancing."
+summary = "Designing effective modern LLM serving systems requires an understanding of realistic workloads, but capturing the complexity of today's diverse applications is difficult using only short traces or synthetic datasets. William Nixon will share insights from a comprehensive one-year production trace of billions of LLM requests, exploring how these workloads evolve and detailing key systems implications for prefix caching and load balancing."
 draft = false
 +++
 

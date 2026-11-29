@@ -4,7 +4,7 @@ date = 2026-07-31T18:00:00-04:00
 eventTime = 2026-08-03T12:30:00-04:00
 speaker = 'Akira van de Groenendaal (Carnegie Mellon University)'
 location = "SEC 2.122 & 2.123"
-summary = "Akira will present two recent projects on serving bursty, prefix-heavy LLM inference workloads: one showing how bursty arrivals can improve a cluster's time-per-output-token and what that implies for request routing, and another on tuning the private vs. shared split of a distributed KV cache to optimize time-to-first-token---together demonstrating that intuitive systems choices can leave performance gains on the table."
+summary = "Akira van de Groenendaal will present two recent projects on serving bursty, prefix-heavy LLM inference workloads: one showing how bursty arrivals can improve a cluster's time-per-output-token and what that implies for request routing, and another on tuning the private vs. shared split of a distributed KV cache to optimize time-to-first-token---together demonstrating that intuitive systems choices can leave performance gains on the table."
 draft = false
 +++
 
