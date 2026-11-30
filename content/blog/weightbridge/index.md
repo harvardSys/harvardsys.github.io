@@ -120,7 +120,7 @@ def rollout_worker_process():
 
 ### Up to 42× Less GPU Stall Time Than Miles’ Native Weight Transfer
 
-We evaluated WeightBridge with models from **16B to 1.03T parameters on 2–64 H100 nodes**, with eight GPUs per node. We measure **average GPU stall time**: the sum of the time GPUs are blocked on a weight update, divided by the number of GPUs. Applying the same metric to all implementations, WeightBridge reduces average GPU stall time by **16.6–29.4× over Miles Broadcast** and **5.4–42.0× over Miles P2P**.
+We evaluated WeightBridge with models from **16B to 1.03T parameters on 2–64 H100 nodes**, with eight GPUs per node. We measure **average GPU stall time**: the sum of the time GPUs are blocked on a weight update, divided by the number of GPUs. Applying the same metric to all implementations, WeightBridge reduces average GPU stall time by **16.6–29.4× over Miles Broadcast** and **5.4–42.0× over Miles P2P**. Miles P2P can sometimes be slower than Miles Broadcast because of additional GPU-to-CPU offloading overhead.
 
 {{< figure src="ev-real_workload_agst_1col.svg" size="full" alt="GPU stall-time speedup over Miles Broadcast for four model deployments" caption="**Weight-update GPU stall time.** Speedup relative to Miles Broadcast across four model deployments; higher is better." >}}
 
