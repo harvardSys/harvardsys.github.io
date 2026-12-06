@@ -206,7 +206,7 @@ Frequency fails as an eviction ranking key because access counts only measure pa
 
 Because request arrivals are paced by the session they belong to, a block accessed 20 times has no higher priority than a block accessed 3 times. In traditional web and storage workloads, higher frequency strongly predicts shorter reuse intervals, falling by five orders of magnitude on Wikipedia. In prefix caching, however, the median reuse interval is almost flat across every frequency bin ([Figure 3](#fig-frequency)). This explains why LFU collapses: it retains dead blocks from finished sessions while evicting live ones from active sessions.
 
-However, early frequency is a strong signal for whether a block will be reused at all, making it useful for admission filtering. In FreeInference, the probability that a block is reused again jumps from 69.4% after its first access to 88.7% after its second ([Figure 3](#fig-frequency)), cleanly separating single-turn requests from established multi-turn sessions.
+However, early frequency is a strong signal for whether a block will be reused at all, making it useful for admission filtering. In FreeInference, the probability that a block is reused again jumps from 47.0% after its first access to 87.1% after its second, and reaches 93.0% by the fourth. Web and block storage start from almost the same place and climb far more slowly, which is what makes the second access a usable admission test on the prefix cache and not on the other two.
 
 {{< diagram id="fig-frequency" size="large" caption="*Figure 3.* Median reuse interval against frequency, and the probability of another reuse after a first and a second access. The prefix-cache interval is flat across every frequency bin while the web interval falls by five orders of magnitude, so an access count says nothing about when the next turn arrives. The three block-storage bins on the left panel's floor are that trace's one-second timestamp resolution." >}}
 <div class="fig-legend">
@@ -241,14 +241,14 @@ However, early frequency is a strong signal for whether a block will be reused a
   <figure class="fig-plot">
     <div class="fig-plot-title">Probability of another reuse</div>
     <div class="fig-plot-sub">After one and after two accesses</div>
-    {{< plotly height="300" alt="Grouped bars of the probability that an object is accessed again, for objects with one access so far and with two. On the LLM prefix cache the probability rises from 0.694 to 0.887. On the web trace it rises from 0.435 to 0.659. On block storage it falls from 0.247 to 0.041, the one trace where a second access makes another reuse less likely." >}}
+    {{< plotly height="300" alt="Grouped bars of the probability that an object is accessed again, for objects with one access so far and with two. All three traces start near 0.45. On the LLM prefix cache the probability then rises to 0.871, on the web trace to 0.688, while on block storage it falls to 0.196, the one trace where a second access makes another reuse less likely." >}}
       {
         "decimals": 3,
         "xname": "Accesses so far",
         "data": [
-          {"type": "bar", "name": "LLM prefix cache", "color": "red", "x": ["1", "2"], "y": [0.6942, 0.8869]},
-          {"type": "bar", "name": "Block storage", "color": "blue", "x": ["1", "2"], "y": [0.2467, 0.0414]},
-          {"type": "bar", "name": "Web", "color": "green", "x": ["1", "2"], "y": [0.4349, 0.6591]}
+          {"type": "bar", "name": "LLM prefix cache", "color": "red", "x": ["1", "2"], "y": [0.4698, 0.8709]},
+          {"type": "bar", "name": "Block storage", "color": "blue", "x": ["1", "2"], "y": [0.4592, 0.1959]},
+          {"type": "bar", "name": "Web", "color": "green", "x": ["1", "2"], "y": [0.4430, 0.6877]}
         ],
         "layout": {"barmode": "group", "bargap": 0.3, "bargroupgap": 0.08, "xaxis": {"title": {"text": "Frequency so far (accesses per object)"}}, "yaxis": {"title": {"text": "P(reused again)"}, "range": [0, 1.02], "dtick": 0.25}}
       }
@@ -277,7 +277,7 @@ Session memory footprints vary by orders of magnitude ([Figure 4](#fig-footprint
 
 Most sessions occupy almost nothing, while a small tail of long agentic runs fills most of the cache. A single large session can easily exceed a GPU's entire KV cache budget.
 
-{{< diagram id="fig-footprint" size="medium" caption="*Figure 4.* Share of all KV bytes held by the largest sessions on FreeInference, largest first. The dotted diagonal is what equally sized sessions would give. The measured curve runs far above it: a few long agentic sessions hold most of the cache." >}}
+{{< diagram id="fig-footprint" size="medium" caption="*Figure 4.* Share of all KV bytes held by the largest sessions on FreeInference, largest first. The dotted diagonal is what equally sized sessions would give. The measured curve runs far above it, so a few long agentic sessions hold most of the cache." >}}
 <div class="fig-legend">
   <span><i class="fig-key fig-key--red"></i>Measured</span>
   <span><i class="fig-key fig-key--dash fig-key--muted"></i>Equal-sized sessions</span>
