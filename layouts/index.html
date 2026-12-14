@@ -1,13 +1,45 @@
 {{ define "main" }}
+  {{- with resources.Get "css/lists.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
   {{ .Content }}
   <hr>
-  <h2>Upcoming and Recent Seminars</h2>
-  {{ range first 3 (where site.RegularPages "Section" "seminar") }}
-    <h3 class="mb-0"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
-    <div style="margin-top:0.5rem;">{{ partial "date-people.html" . }}</div>
-    <div class="not-prose" style="margin-top:0.5rem;">{{ .Summary }}</div>
-    <p class="mt-1.5"><a class="link block" href="{{ .Permalink }}">Read more →</a></p>
-  {{ end }}
+  <h2>Seminars</h2>
+  {{- $seminars := (where site.RegularPages "Section" "seminar").ByParam "eventTime" }}
+  {{- /* Seminars are kept short (title, then time, room and speaker) so the
+         posts below are not pushed far down the page. The abstract is on the
+         talk's own page. The three latest talks are rendered; the script below
+         keeps only the ones that matter on the day the page is viewed. */}}
+  <div id="home-seminars" class="home-seminars">
+  {{- range first 3 $seminars.Reverse }}
+    {{- $t := time.AsTime (.Params.eventTime | default .Date) }}
+    <div class="home-seminar" data-day="{{ $t.Format "2006-01-02" }}">
+      <h3 class="mb-0"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+      <div style="margin-top:0.5rem;">{{ partial "date-people.html" . }}</div>
+    </div>
+  {{- end }}
+  </div>
+  <script>
+    // The site is rebuilt only on push, so which talk is next is decided here,
+    // when the page is viewed: today's talk and the next one after today, or,
+    // if neither exists, the latest talk. Without JavaScript all three show.
+    (() => {
+      const box = document.getElementById('home-seminars');
+      const talks = [...box.querySelectorAll('.home-seminar')]; // newest first
+      const d = new Date();
+      const today = [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+        .map((n) => String(n).padStart(2, '0')).join('-');
+      const todays = talks.filter((t) => t.dataset.day === today);
+      const next = talks.filter((t) => t.dataset.day > today).slice(-1);
+      const coming = [...todays, ...next];
+      const shown = coming.length ? coming : talks.slice(0, 1);
+      talks.forEach((t) => { t.hidden = !shown.includes(t); });
+      shown.forEach((t) => box.append(t));
+    })();
+  </script>
+  {{- with site.GetPage "/seminar" }}
+  <div class="not-prose more-after-short"><a class="more-link" href="{{ .RelPermalink }}">All seminars →</a></div>
+  {{- end }}
   <hr>
   <h2>Recent Posts</h2>
   {{ range first 5 (where site.RegularPages "Section" "blog") }}
@@ -16,4 +48,7 @@
     <div class="not-prose" style="margin-top:0.5rem;">{{ .Summary }}</div>
     <p class="mt-1.5"><a class="link block" href="{{ .Permalink }}">Read more →</a></p>
   {{ end }}
+  {{- with site.GetPage "/blog" }}
+  <div class="not-prose"><a class="more-link" href="{{ .RelPermalink }}">All posts →</a></div>
+  {{- end }}
 {{ end }}

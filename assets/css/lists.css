@@ -1,0 +1,68 @@
+/* Listings: the "All posts" / "All seminars" buttons on the homepage
+   (layouts/index.html) and the seminar archive (layouts/seminar/list.html).
+   Linked from those two layouts only. The site is always light. */
+
+/* Quiet outlined button below a homepage section, linking to the full list. */
+.more-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 0.5rem;
+  color: #171717;
+  font-size: 0.95em;
+  line-height: 1.4;
+  text-decoration: none;
+}
+/* After the short seminar entries there is no "Read more" paragraph above
+   the button to give it space. */
+.more-after-short {
+  margin-top: 1.75rem;
+}
+.more-link:hover {
+  border-color: #a3a3a3;
+  background-color: #f5f5f5;
+}
+
+/* Homepage seminars: the talks the script in layouts/index.html leaves
+   visible. A gap, not margins, so hidden talks leave no space. */
+.home-seminars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.home-seminars h3 {
+  margin-top: 0;
+}
+
+/* Seminar archive: every talk on one page, one short entry each, under a
+   heading per term. */
+.talk-term {
+  margin: 2.75rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #171717;
+}
+.talk-term:first-of-type {
+  margin-top: 0;
+}
+.talk {
+  padding: 0.6rem 0;
+}
+.talk-title {
+  color: #171717;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.talk-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.talk-meta {
+  margin-top: 0.2rem;
+  color: #525252;
+  font-size: 0.875rem;
+}
