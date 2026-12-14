@@ -1,0 +1,34 @@
+{{- /* Seminar archive: every talk on one page, newest first, as a title and a
+       date/speaker line, under a heading per term. Terms follow the event date:
+       Spring is January to May, Summer June to August, Fall September to
+       December. The abstract and bio stay on each talk's own page. */ -}}
+{{- define "main" -}}
+
+{{- with resources.Get "css/lists.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+
+<h1 class="mb-8">{{ .Title }}</h1>
+{{- with .Content }}<section>{{ . }}</section>{{ end }}
+
+<div class="not-prose">
+{{- $term := "" -}}
+{{- range (.RegularPages.ByParam "eventTime").Reverse -}}
+  {{- $t := time.AsTime (.Params.eventTime | default .Date) -}}
+  {{- $month := $t.Format "01" -}}
+  {{- $season := cond (lt $month "06") "Spring" (cond (lt $month "09") "Summer" "Fall") -}}
+  {{- $label := printf "%s %s" $season ($t.Format "2006") -}}
+  {{- if ne $label $term }}
+  <h2 class="talk-term">{{ $label }}</h2>
+  {{- $term = $label -}}
+  {{- end }}
+  <div class="talk">
+    <a class="talk-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- /* The id lets js/date-tags.js put a "Today" / "Tomorrow" tag before the date. */}}
+    <div class="talk-meta"><time id="event-date-{{ $t.Format "20060102" }}">{{ $t.Format "Jan 2" }}</time>
+      {{- with .Params.speaker }} · {{ . }}{{ end }}</div>
+  </div>
+{{- end }}
+</div>
+
+{{- end -}}
