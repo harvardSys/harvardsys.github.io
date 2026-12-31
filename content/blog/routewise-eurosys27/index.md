@@ -4,7 +4,6 @@ date = 2026-12-24T00:00:00Z
 author = "HybridInference Team"
 draft = false
 tags = ["LLM", "serving", "routing"]
-showToc = true
 summary = "Several providers can serve the same open-weight model. They bill differently, and their response times change throughout the day. Where you send each request affects both your bill and how long users wait."
 # No math here, and KaTeX would read dollar amounts ("$") as math.
 math = false
