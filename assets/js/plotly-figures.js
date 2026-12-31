@@ -46,12 +46,15 @@
   }
 
   // Deep-merge plain objects; arrays and values from `over` replace `base`.
+  // Objects from `base` are copied, never shared: plotly.js writes into the
+  // layout it is given (such as an axis type), which must not leak into the
+  // defaults that later charts start from.
   function merge(base, over) {
     var out = {};
     var k;
-    for (k in base) out[k] = base[k];
+    for (k in base) out[k] = isObject(base[k]) ? merge(base[k], {}) : base[k];
     for (k in over) {
-      out[k] = isObject(base[k]) && isObject(over[k]) ? merge(base[k], over[k]) : over[k];
+      out[k] = isObject(out[k]) && isObject(over[k]) ? merge(out[k], over[k]) : over[k];
     }
     return out;
   }
