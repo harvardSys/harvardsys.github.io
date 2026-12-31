@@ -9,6 +9,13 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Hugo leaves out posts dated in the future, so a scheduled post appears on
+  # the first build after its date. Rebuild on each such date (times in UTC).
+  schedule:
+    - cron: '7 14 31 12 *' # 2026-12-31: How we build FreeInference with agents
+    - cron: '7 14 8 1 *' # 2027-01-08: How agents operate FreeInference
+    - cron: '7 14 20 1 *' # 2027-01-20: From agents that code to supervised agents
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read

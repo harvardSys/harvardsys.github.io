@@ -1,0 +1,20 @@
+{{- /*
+  Markdown links. A link to a blog post that is not out yet (dated in the
+  future, or a draft) renders as plain text, so a published post never links
+  to a missing page. The site rebuilds on the date of each scheduled post
+  (.github/workflows/deploy.yml), which turns such links on. Every other link
+  renders as Hugo's default would.
+*/ -}}
+{{- $out := true -}}
+{{- if strings.HasPrefix .Destination "/blog/" -}}
+  {{- $path := index (split .Destination "#") 0 -}}
+  {{- if not (site.GetPage (strings.TrimSuffix "/" $path)) -}}
+    {{- $out = false -}}
+  {{- end -}}
+{{- end -}}
+{{- if $out -}}
+{{- /* Written out as text so the URL is not re-encoded: the default keeps e.g. "(" as is. */ -}}
+{{ printf `<a href="%s"` (.Destination | htmlEscape) | safeHTML }}{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- else -}}
+{{ .Text }}
+{{- end -}}

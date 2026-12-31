@@ -6,6 +6,18 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end -}}
 
+{{- /* Figures copied from the HybridInference blog, only on the posts that use them. */ -}}
+{{- if strings.Contains .Content `data-nimbus-chart=` -}}
+{{- with resources.Get "css/nimbus-charts.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end -}}
+{{- end -}}
+{{- if strings.Contains .Content `class="rw-` -}}
+{{- with resources.Get "css/routewise-figures.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end -}}
+{{- end -}}
+
 <article>
   <header class="mb-8">
     {{- if eq .Section "seminar" -}}<div class="seminar-eyebrow">SEMINAR</div>{{- end -}}
@@ -36,6 +48,11 @@
   <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-cartesian-dist-min@3.7.0/plotly-cartesian.min.js"
     integrity="sha384-bZyw96TJNxAYROKQ6Js+sdba9eOCs2wvFMevzzEC0+g30MXHiX/nh7wfW8Kahmcf" crossorigin="anonymous"></script>
   {{- with resources.Get "js/plotly-figures.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+  {{- end }}
+  {{- if strings.Contains .Content `data-nimbus-chart=` }}
+  {{- with resources.Get "js/nimbus-charts.ts" | js.Build (dict "minify" true "target" "es2020") | fingerprint }}
   <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
   {{- end }}
   {{- end }}
