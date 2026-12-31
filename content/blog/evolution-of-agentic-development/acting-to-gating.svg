@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+  <title id="t">The human moves from acting to gating</title>
+  <desc id="d">Route 1: an agent writes a script and a human runs it. Route 2: fixed inputs such as admin actions and metrics are filtered, and an agent alerts or blocks. Fusion for development: an agent opens issues and PRs, a human approves the deploy, and the agent ships to production. Fusion for operations: an agent monitors production, a human approves on Slack, and the agent changes production.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #18181b; }
+    .title { font-size: 14px; font-weight: 700; }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+    .sub { font-size: 12px; fill: #6b6b76; }
+    .body { font-size: 12px; fill: #3f3f46; }
+    .lbl { font-size: 12.5px; fill: #3f3f46; }
+    .val { font-size: 12px; font-weight: 700; }
+    .axis { font-size: 11px; fill: #6b6b76; }
+  </style>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3f46"/></marker>
+    <marker id="a-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a51c30"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2463c9"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c27803"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f8a5f"/></marker>
+  </defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="250" y="22" class="sub" text-anchor="middle" font-weight="700">Propose</text>
+  <text x="450" y="22" class="sub" text-anchor="middle" font-weight="700">Supervise</text>
+  <text x="650" y="22" class="sub" text-anchor="middle" font-weight="700">Act</text>
+  <rect x="10" y="160" width="740" height="130" rx="10" fill="#eaf1fc" stroke="#eaf1fc" stroke-width="1"/>
+  <text x="20" y="58" class="title">Route 1</text>
+  <text x="20" y="75" class="sub">agent codes</text>
+  <rect x="170" y="36" width="160" height="50" rx="6" fill="#2463c9" stroke="#2463c9" stroke-width="1"/>
+  <text x="250" y="57" class="title" text-anchor="middle" style="fill:#ffffff">Agent</text>
+  <text x="250" y="74" class="sub" text-anchor="middle" style="fill:#dbe6fa">writes a script</text>
+  <rect x="570" y="36" width="160" height="50" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="650" y="57" class="title" text-anchor="middle">Human</text>
+  <text x="650" y="74" class="sub" text-anchor="middle">runs it</text>
+  <line x1="330" y1="61" x2="568" y2="61" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <text x="20" y="118" class="title">Route 2</text>
+  <text x="20" y="135" class="sub">agent acts</text>
+  <rect x="170" y="96" width="160" height="50" rx="6" fill="#ffffff" stroke="#6b6b76" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="250" y="117" class="title" text-anchor="middle">Fixed input</text>
+  <text x="250" y="134" class="sub" text-anchor="middle">admin actions, metrics</text>
+  <rect x="370" y="96" width="160" height="50" rx="6" fill="#ffffff" stroke="#6b6b76" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="450" y="117" class="title" text-anchor="middle">Filter</text>
+  <text x="450" y="134" class="sub" text-anchor="middle">drops the noise</text>
+  <rect x="570" y="96" width="160" height="50" rx="6" fill="#2463c9" stroke="#2463c9" stroke-width="1"/>
+  <text x="650" y="117" class="title" text-anchor="middle" style="fill:#ffffff">Agent</text>
+  <text x="650" y="134" class="sub" text-anchor="middle" style="fill:#dbe6fa">alerts or blocks</text>
+  <line x1="330" y1="121" x2="368" y2="121" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <line x1="530" y1="121" x2="568" y2="121" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <text x="20" y="192" class="title">Fusion: dev</text>
+  <text x="20" y="209" class="sub">supervised agent</text>
+  <rect x="170" y="170" width="160" height="50" rx="6" fill="#2463c9" stroke="#2463c9" stroke-width="1"/>
+  <text x="250" y="191" class="title" text-anchor="middle" style="fill:#ffffff">Agent</text>
+  <text x="250" y="208" class="sub" text-anchor="middle" style="fill:#dbe6fa">opens issues and PRs</text>
+  <rect x="370" y="170" width="160" height="50" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="450" y="191" class="title" text-anchor="middle">Human gate</text>
+  <text x="450" y="208" class="sub" text-anchor="middle">approves the deploy</text>
+  <rect x="570" y="170" width="160" height="50" rx="6" fill="#2463c9" stroke="#2463c9" stroke-width="1"/>
+  <text x="650" y="191" class="title" text-anchor="middle" style="fill:#ffffff">Agent</text>
+  <text x="650" y="208" class="sub" text-anchor="middle" style="fill:#dbe6fa">ships to production</text>
+  <line x1="330" y1="195" x2="368" y2="195" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <line x1="530" y1="195" x2="568" y2="195" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <text x="20" y="252" class="title">Fusion: ops</text>
+  <text x="20" y="269" class="sub">supervised agent</text>
+  <rect x="170" y="230" width="160" height="50" rx="6" fill="#2463c9" stroke="#2463c9" stroke-width="1"/>
+  <text x="250" y="251" class="title" text-anchor="middle" style="fill:#ffffff">Agent</text>
+  <text x="250" y="268" class="sub" text-anchor="middle" style="fill:#dbe6fa">monitors production</text>
+  <rect x="370" y="230" width="160" height="50" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="450" y="251" class="title" text-anchor="middle">Human gate</text>
+  <text x="450" y="268" class="sub" text-anchor="middle">approves on Slack</text>
+  <rect x="570" y="230" width="160" height="50" rx="6" fill="#2463c9" stroke="#2463c9" stroke-width="1"/>
+  <text x="650" y="251" class="title" text-anchor="middle" style="fill:#ffffff">Agent</text>
+  <text x="650" y="268" class="sub" text-anchor="middle" style="fill:#dbe6fa">changes production</text>
+  <line x1="330" y1="255" x2="368" y2="255" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <line x1="530" y1="255" x2="568" y2="255" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+</svg>

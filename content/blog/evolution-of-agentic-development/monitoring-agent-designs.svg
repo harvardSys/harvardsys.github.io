@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="t d">
+  <title id="t">Three ways to build a monitoring agent</title>
+  <desc id="d">From least to most freedom: a fixed workflow where a state machine runs the steps and the agent only reasons and posts; an agent that runs a set of deterministic workflows and scripts; and a free-form agent that picks its own actions within an explicit allow and deny list. We started with the first two and now run the third.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #18181b; }
+    .title { font-size: 14px; font-weight: 700; }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+    .sub { font-size: 12px; fill: #6b6b76; }
+    .body { font-size: 12px; fill: #3f3f46; }
+    .lbl { font-size: 12.5px; fill: #3f3f46; }
+    .val { font-size: 12px; font-weight: 700; }
+    .axis { font-size: 11px; fill: #6b6b76; }
+  </style>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3f46"/></marker>
+    <marker id="a-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a51c30"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2463c9"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c27803"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f8a5f"/></marker>
+  </defs>
+  <rect width="760" height="230" fill="#ffffff"/>
+  <line x1="16" y1="24" x2="744" y2="24" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#a-ink)"/>
+  <text x="742" y="16" class="axis" text-anchor="end">More freedom</text>
+  <rect x="16" y="40" width="232" height="130" rx="10" fill="#f7f6f3" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="30" y="66" class="title">Fixed workflow plus reasoning</text>
+  <text x="30" y="92" class="body">A small state machine runs the</text>
+  <text x="30" y="109" class="body">steps; the agent reasons and</text>
+  <text x="30" y="126" class="body">posts to Slack.</text>
+  <rect x="264" y="40" width="232" height="130" rx="10" fill="#f7f6f3" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="278" y="66" class="title">Agent runs set workflows</text>
+  <text x="278" y="92" class="body">The agent picks from common,</text>
+  <text x="278" y="109" class="body">deterministic workflows and</text>
+  <text x="278" y="126" class="body">scripts.</text>
+  <rect x="512" y="40" width="232" height="130" rx="10" fill="#eaf1fc" stroke="#2463c9" stroke-width="1.4"/>
+  <text x="526" y="66" class="title">Free-form agent</text>
+  <text x="526" y="92" class="body">Picks its own actions within an</text>
+  <text x="526" y="109" class="body">explicit allow and deny list, and</text>
+  <text x="526" y="126" class="body">learns what it can and cannot do.</text>
+  <line x1="16" y1="186" x2="496" y2="186" stroke="#6b6b76" stroke-width="1"/>
+  <text x="16" y="206" class="sub">Where we started</text>
+  <line x1="512" y1="186" x2="744" y2="186" stroke="#2463c9" stroke-width="1.6"/>
+  <text x="512" y="206" class="sub" style="fill:#2463c9" font-weight="700">Where we are now</text>
+</svg>
