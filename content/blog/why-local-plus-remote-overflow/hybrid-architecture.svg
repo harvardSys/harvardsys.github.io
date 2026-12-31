@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="t d">
+  <title id="t">HybridInference request flow</title>
+  <desc id="d">Your application sends every request to one OpenAI-compatible endpoint. Nimbus checks whether a local GPU can meet the time-to-first-token SLO. If it can, the request runs on your local GPUs, which serve the steady base load, about 98 percent of requests. If it cannot, the request overflows to RouteWise, which sends it to the remote provider that is fastest within your cost budget.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #18181b; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12px; fill: #6b6b76; }
+    .body { font-size: 12.5px; fill: #3f3f46; }
+    .lbl { font-size: 12px; font-weight: 600; }
+    .crimson { fill: #a51c30; }
+    .blue { fill: #2463c9; }
+  </style>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3f46"/></marker>
+    <marker id="a-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a51c30"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2463c9"/></marker>
+  </defs>
+
+  <!-- Your app -->
+  <rect x="16" y="130" width="116" height="80" rx="10" fill="#f7f6f3" stroke="#3f3f46" stroke-width="1.5"/>
+  <text x="74" y="160" text-anchor="middle" class="title">Your app</text>
+  <text x="74" y="180" text-anchor="middle" class="sub">one endpoint,</text>
+  <text x="74" y="195" text-anchor="middle" class="sub">OpenAI API</text>
+
+  <line x1="132" y1="170" x2="168" y2="170" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+
+  <!-- Nimbus -->
+  <rect x="170" y="125" width="160" height="90" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="1.6"/>
+  <text x="250" y="151" text-anchor="middle" class="title">Nimbus</text>
+  <text x="250" y="168" text-anchor="middle" class="sub">admission control</text>
+  <text x="250" y="188" text-anchor="middle" class="body">Can a local GPU meet</text>
+  <text x="250" y="203" text-anchor="middle" class="body">the TTFT SLO?</text>
+
+  <!-- yes: local -->
+  <path d="M330 150 H380 V72 H436" fill="none" stroke="#a51c30" stroke-width="2" marker-end="url(#a-crimson)"/>
+  <text x="372" y="100" text-anchor="end" class="lbl crimson">yes</text>
+  <text x="372" y="116" text-anchor="end" class="sub">keep it local</text>
+
+  <!-- no: overflow -->
+  <path d="M330 190 H380 V265 H436" fill="none" stroke="#2463c9" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="372" y="240" text-anchor="end" class="lbl blue">no</text>
+  <text x="372" y="256" text-anchor="end" class="sub">overflow</text>
+
+  <!-- Local GPUs -->
+  <rect x="440" y="20" width="304" height="104" rx="10" fill="#fbeef0" stroke="#a51c30" stroke-width="1.6"/>
+  <text x="458" y="52" class="title">Your local GPUs</text>
+  <text x="458" y="74" class="body">steady base load</text>
+  <text x="458" y="96" class="lbl crimson">≈98% of requests</text>
+
+  <!-- RouteWise -->
+  <rect x="440" y="220" width="150" height="90" rx="10" fill="#eaf1fc" stroke="#2463c9" stroke-width="1.6"/>
+  <text x="515" y="246" text-anchor="middle" class="title">RouteWise</text>
+  <text x="515" y="263" text-anchor="middle" class="sub">≈2% of requests</text>
+  <text x="515" y="283" text-anchor="middle" class="body">fastest provider</text>
+  <text x="515" y="298" text-anchor="middle" class="body">within your budget</text>
+
+  <!-- providers -->
+  <line x1="590" y1="252" x2="628" y2="227" stroke="#a1a1aa" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="590" y1="265" x2="626" y2="265" stroke="#2463c9" stroke-width="2" marker-end="url(#a-blue)"/>
+  <line x1="590" y1="278" x2="628" y2="303" stroke="#a1a1aa" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <rect x="630" y="212" width="114" height="30" rx="7" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.2"/>
+  <text x="687" y="231" text-anchor="middle" class="body">Provider A</text>
+  <rect x="630" y="250" width="114" height="30" rx="7" fill="#2463c9" stroke="#2463c9" stroke-width="1.2"/>
+  <text x="687" y="269" text-anchor="middle" class="body" style="fill:#ffffff;font-weight:600">Provider B</text>
+  <rect x="630" y="288" width="114" height="30" rx="7" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.2"/>
+  <text x="687" y="307" text-anchor="middle" class="body">Provider C</text>
+  <text x="687" y="334" text-anchor="middle" class="sub">same open model</text>
+</svg>

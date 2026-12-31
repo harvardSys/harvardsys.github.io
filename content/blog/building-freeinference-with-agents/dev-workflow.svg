@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="t d">
+  <title id="t">How a change reaches FreeInference</title>
+  <desc id="d">Every pull request starts from an issue, is built by a core developer or an agent, and passes agent review and CI. If it changes the architecture, a core developer reviews it before it is squashed into the dev branch. Community members file issues only. Weekly auditor, browser and refactor agents raise issues and open PRs. The team reviews merged work weekly and the whole system monthly.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #18181b; }
+    .title { font-size: 14px; font-weight: 700; }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+    .sub { font-size: 12px; fill: #6b6b76; }
+    .body { font-size: 12px; fill: #3f3f46; }
+    .lbl { font-size: 12.5px; fill: #3f3f46; }
+    .val { font-size: 12px; font-weight: 700; }
+    .axis { font-size: 11px; fill: #6b6b76; }
+  </style>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3f46"/></marker>
+    <marker id="a-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a51c30"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2463c9"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c27803"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f8a5f"/></marker>
+  </defs>
+  <rect width="760" height="430" fill="#ffffff"/>
+  <text x="16" y="24" class="eyebrow" style="fill:#a51c30">EVERY PULL REQUEST</text>
+  <rect x="16" y="44" width="104" height="78" rx="10" fill="#eaf1fc" stroke="#2463c9" stroke-width="1.4"/>
+  <text x="68.0" y="71.0" class="title" text-anchor="middle">Issue</text>
+  <text x="68.0" y="87.0" class="sub" text-anchor="middle">bug, feature</text>
+  <text x="68.0" y="103.0" class="sub" text-anchor="middle">or RFC</text>
+  <line x1="120" y1="83" x2="140" y2="83" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <rect x="142" y="44" width="122" height="78" rx="10" fill="#eaf1fc" stroke="#2463c9" stroke-width="1.4"/>
+  <text x="203.0" y="71.0" class="title" text-anchor="middle">Branch and build</text>
+  <text x="203.0" y="87.0" class="sub" text-anchor="middle">core developer</text>
+  <text x="203.0" y="103.0" class="sub" text-anchor="middle">or agent</text>
+  <line x1="264" y1="83" x2="284" y2="83" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <rect x="286" y="44" width="128" height="78" rx="10" fill="#a51c30" stroke="#a51c30" stroke-width="1.4"/>
+  <text x="350" y="72" class="title" text-anchor="middle" style="fill:#ffffff">Agent review</text>
+  <text x="350" y="90" class="sub" text-anchor="middle" style="fill:#f6d6dc">fix findings</text>
+  <text x="350" y="106" class="sub" text-anchor="middle" style="fill:#f6d6dc">pass CI</text>
+  <line x1="414" y1="83" x2="434" y2="83" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <polygon points="436,83 512,41 588,83 512,125" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <text x="512" y="80" class="lbl" text-anchor="middle" font-weight="700">Architecture</text>
+  <text x="512" y="96" class="lbl" text-anchor="middle" font-weight="700">change?</text>
+  <line x1="588" y1="83" x2="636" y2="83" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <text x="606" y="76" class="val" text-anchor="middle">No</text>
+  <rect x="638" y="44" width="106" height="78" rx="10" fill="#eaf1fc" stroke="#2463c9" stroke-width="1.4"/>
+  <text x="691.0" y="71.0" class="title" text-anchor="middle">Merge</text>
+  <text x="691.0" y="87.0" class="sub" text-anchor="middle">squash</text>
+  <text x="691.0" y="103.0" class="sub" text-anchor="middle">into dev</text>
+  <line x1="512" y1="125" x2="512" y2="172" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <text x="522" y="160" class="val">Yes</text>
+  <rect x="438" y="174" width="148" height="52" rx="10" fill="#fdf3e1" stroke="#c27803" stroke-width="1.4"/>
+  <text x="512.0" y="196.0" class="title" text-anchor="middle">Human review</text>
+  <text x="512.0" y="212.0" class="sub" text-anchor="middle">core developer</text>
+  <path d="M586 200 H691 V124" fill="none" stroke="#c27803" stroke-width="1.6" marker-end="url(#a-amber)"/>
+  <text x="16" y="284" class="eyebrow" style="fill:#0f8a5f">SCHEDULED AGENTS RAISE ISSUES AND OPEN PRS</text>
+  <rect x="16" y="300" width="122" height="96" rx="10" fill="#e6f4ee" stroke="#0f8a5f" stroke-width="1.4"/>
+  <text x="28" y="322" class="eyebrow" style="fill:#0f8a5f">WEEKLY</text>
+  <text x="28" y="344" class="title">Auditor</text>
+  <text x="28" y="364" class="sub">security and</text>
+  <text x="28" y="380" class="sub">performance</text>
+  <rect x="148" y="300" width="122" height="96" rx="10" fill="#e6f4ee" stroke="#0f8a5f" stroke-width="1.4"/>
+  <text x="160" y="322" class="eyebrow" style="fill:#0f8a5f">WEEKLY</text>
+  <text x="160" y="344" class="title">Browser agent</text>
+  <text x="160" y="364" class="sub">uses and manages</text>
+  <text x="160" y="380" class="sub">the service</text>
+  <rect x="280" y="300" width="122" height="96" rx="10" fill="#e6f4ee" stroke="#0f8a5f" stroke-width="1.4"/>
+  <text x="292" y="322" class="eyebrow" style="fill:#0f8a5f">WEEKLY</text>
+  <text x="292" y="344" class="title">Refactor</text>
+  <text x="292" y="364" class="sub">simpler code,</text>
+  <text x="292" y="380" class="sub">docs and tests</text>
+  <path d="M77 300 V124" fill="none" stroke="#0f8a5f" stroke-width="1.6" marker-end="url(#a-green)"/>
+  <path d="M209 300 V262 H77" fill="none" stroke="#0f8a5f" stroke-width="1.6"/>
+  <path d="M341 300 V262 H203 V124" fill="none" stroke="#0f8a5f" stroke-width="1.6" marker-end="url(#a-green)"/>
+  <text x="438" y="284" class="eyebrow" style="fill:#c27803">THE TEAM REVIEWS MERGED WORK</text>
+  <rect x="438" y="300" width="150" height="96" rx="10" fill="#fdf3e1" stroke="#c27803" stroke-width="1.4"/>
+  <text x="450" y="322" class="eyebrow" style="fill:#c27803">WEEKLY</text>
+  <text x="450" y="344" class="title">Code review</text>
+  <text x="450" y="364" class="sub">share context</text>
+  <text x="450" y="380" class="sub">on merges</text>
+  <rect x="594" y="300" width="150" height="96" rx="10" fill="#fdf3e1" stroke="#c27803" stroke-width="1.4"/>
+  <text x="606" y="322" class="eyebrow" style="fill:#c27803">MONTHLY</text>
+  <text x="606" y="344" class="title">System review</text>
+  <text x="606" y="364" class="sub">design and</text>
+  <text x="606" y="380" class="sub">direction</text>
+  <path d="M730 122 V262 H513 V298" fill="none" stroke="#c27803" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-amber)"/>
+  <path d="M669 262 V298" fill="none" stroke="#c27803" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-amber)"/>
+  <text x="16" y="420" class="axis">Blue: every PR. Crimson: the agent gate every PR passes. Green: agents on a schedule. Amber: people.</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d">
+  <title id="t">Share of PRs that later needed a fix, by kind</title>
+  <desc id="d">Feature PRs needed a later fix 34.4% of the time, fix PRs 13.5%. Others: no conventional type 22.4%, branch merge 21.5%, refactor 18.6%, chore 9.4%, test 8.9%, CI 7.7%, docs 5.3%, performance 0%, revert 0%.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #18181b; }
+    .title { font-size: 14px; font-weight: 700; }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+    .sub { font-size: 12px; fill: #6b6b76; }
+    .body { font-size: 12px; fill: #3f3f46; }
+    .lbl { font-size: 12.5px; fill: #3f3f46; }
+    .val { font-size: 12px; font-weight: 700; }
+    .axis { font-size: 11px; fill: #6b6b76; }
+  </style>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3f46"/></marker>
+    <marker id="a-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a51c30"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2463c9"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c27803"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f8a5f"/></marker>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="218" y="33.5" class="lbl" text-anchor="end">Feature (479)</text>
+  <rect x="230" y="18" width="395.6" height="22" rx="3" fill="#a51c30"/>
+  <text x="633.6" y="33.5" class="val" style="fill:#a51c30">34.4%</text>
+  <text x="218" y="65.5" class="lbl" text-anchor="end">No conventional type (156)</text>
+  <rect x="230" y="50" width="257.6" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="495.6" y="65.5" class="val" style="fill:#3f3f46">22.4%</text>
+  <text x="218" y="97.5" class="lbl" text-anchor="end">Branch merge, no type (93)</text>
+  <rect x="230" y="82" width="247.2" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="485.25" y="97.5" class="val" style="fill:#3f3f46">21.5%</text>
+  <text x="218" y="129.5" class="lbl" text-anchor="end">Refactor (43)</text>
+  <rect x="230" y="114" width="213.9" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="451.9" y="129.5" class="val" style="fill:#3f3f46">18.6%</text>
+  <text x="218" y="161.5" class="lbl" text-anchor="end">Fix (565)</text>
+  <rect x="230" y="146" width="155.2" height="22" rx="3" fill="#2463c9"/>
+  <text x="393.25" y="161.5" class="val" style="fill:#2463c9">13.5%</text>
+  <text x="218" y="193.5" class="lbl" text-anchor="end">Chore (53)</text>
+  <rect x="230" y="178" width="108.1" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="346.1" y="193.5" class="val" style="fill:#3f3f46">9.4%</text>
+  <text x="218" y="225.5" class="lbl" text-anchor="end">Test (56)</text>
+  <rect x="230" y="210" width="102.3" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="340.35" y="225.5" class="val" style="fill:#3f3f46">8.9%</text>
+  <text x="218" y="257.5" class="lbl" text-anchor="end">CI (39)</text>
+  <rect x="230" y="242" width="88.5" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="326.55" y="257.5" class="val" style="fill:#3f3f46">7.7%</text>
+  <text x="218" y="289.5" class="lbl" text-anchor="end">Docs (76)</text>
+  <rect x="230" y="274" width="61.0" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="298.95" y="289.5" class="val" style="fill:#3f3f46">5.3%</text>
+  <text x="218" y="321.5" class="lbl" text-anchor="end">Performance (24)</text>
+  <rect x="230" y="306" width="1.5" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="239.5" y="321.5" class="val" style="fill:#3f3f46">0%</text>
+  <text x="218" y="353.5" class="lbl" text-anchor="end">Revert (12)</text>
+  <rect x="230" y="338" width="1.5" height="22" rx="3" fill="#c9c9cf"/>
+  <text x="239.5" y="353.5" class="val" style="fill:#3f3f46">0%</text>
+  <line x1="230" y1="12" x2="230" y2="368" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="230" y="390" class="axis">PR counts in brackets; kind from the conventional-commit prefix in the PR title</text>
+</svg>

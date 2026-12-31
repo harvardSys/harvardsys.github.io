@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="t d">
+  <title id="t">Share of PRs merged each month that later needed a fix</title>
+  <desc id="d">Monthly fix rate in 2026: March 26%, April 28%, May 22%, June 26%, July 20%, August 23%, September 16%, October 14%, November 16%, December 17%. May to August averaged 22.6%, September to December 15.7%.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #18181b; }
+    .title { font-size: 14px; font-weight: 700; }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+    .sub { font-size: 12px; fill: #6b6b76; }
+    .body { font-size: 12px; fill: #3f3f46; }
+    .lbl { font-size: 12.5px; fill: #3f3f46; }
+    .val { font-size: 12px; font-weight: 700; }
+    .axis { font-size: 11px; fill: #6b6b76; }
+  </style>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3f46"/></marker>
+    <marker id="a-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a51c30"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2463c9"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c27803"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f8a5f"/></marker>
+  </defs>
+  <rect width="760" height="320" fill="#ffffff"/>
+  <line x1="60" y1="244.0" x2="740" y2="244.0" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="50" y="248.0" class="axis" text-anchor="end">0%</text>
+  <line x1="60" y1="174.0" x2="740" y2="174.0" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="50" y="178.0" class="axis" text-anchor="end">10%</text>
+  <line x1="60" y1="104.0" x2="740" y2="104.0" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="50" y="108.0" class="axis" text-anchor="end">20%</text>
+  <line x1="60" y1="34.0" x2="740" y2="34.0" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="50" y="38.0" class="axis" text-anchor="end">30%</text>
+  <text x="94.0" y="263" class="lbl" text-anchor="middle">Mar</text>
+  <text x="94.0" y="279" class="axis" text-anchor="middle">n=27</text>
+  <text x="162.0" y="263" class="lbl" text-anchor="middle">Apr</text>
+  <text x="162.0" y="279" class="axis" text-anchor="middle">n=40</text>
+  <text x="230.0" y="263" class="lbl" text-anchor="middle">May</text>
+  <text x="230.0" y="279" class="axis" text-anchor="middle">n=263</text>
+  <text x="298.0" y="263" class="lbl" text-anchor="middle">Jun</text>
+  <text x="298.0" y="279" class="axis" text-anchor="middle">n=179</text>
+  <text x="366.0" y="263" class="lbl" text-anchor="middle">Jul</text>
+  <text x="366.0" y="279" class="axis" text-anchor="middle">n=269</text>
+  <text x="434.0" y="263" class="lbl" text-anchor="middle">Aug</text>
+  <text x="434.0" y="279" class="axis" text-anchor="middle">n=164</text>
+  <text x="502.0" y="263" class="lbl" text-anchor="middle">Sep</text>
+  <text x="502.0" y="279" class="axis" text-anchor="middle">n=125</text>
+  <text x="570.0" y="263" class="lbl" text-anchor="middle">Oct</text>
+  <text x="570.0" y="279" class="axis" text-anchor="middle">n=160</text>
+  <text x="638.0" y="263" class="lbl" text-anchor="middle">Nov</text>
+  <text x="638.0" y="279" class="axis" text-anchor="middle">n=215</text>
+  <text x="706.0" y="263" class="lbl" text-anchor="middle">Dec</text>
+  <text x="706.0" y="279" class="axis" text-anchor="middle">n=100</text>
+  <line x1="205.6" y1="85.8" x2="458.4" y2="85.8" stroke="#a51c30" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="332.0" y="20" class="val" text-anchor="middle" style="fill:#a51c30">May to Aug: 22.6%</text>
+  <line x1="477.6" y1="134.1" x2="730.4" y2="134.1" stroke="#2463c9" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="604.0" y="20" class="val" text-anchor="middle" style="fill:#2463c9">Sep to Dec: 15.7%</text>
+  <rect x="73.6" y="62.0" width="40.8" height="182.0" rx="3" fill="#c9c9cf"/>
+  <text x="94.0" y="79.0" class="val" text-anchor="middle" style="fill:#3f3f46">26%</text>
+  <rect x="141.6" y="48.0" width="40.8" height="196.0" rx="3" fill="#c9c9cf"/>
+  <text x="162.0" y="65.0" class="val" text-anchor="middle" style="fill:#3f3f46">28%</text>
+  <rect x="209.6" y="90.0" width="40.8" height="154.0" rx="3" fill="#a51c30"/>
+  <text x="230.0" y="107.0" class="val" text-anchor="middle" style="fill:#ffffff">22%</text>
+  <rect x="277.6" y="62.0" width="40.8" height="182.0" rx="3" fill="#a51c30"/>
+  <text x="298.0" y="79.0" class="val" text-anchor="middle" style="fill:#ffffff">26%</text>
+  <rect x="345.6" y="104.0" width="40.8" height="140.0" rx="3" fill="#a51c30"/>
+  <text x="366.0" y="121.0" class="val" text-anchor="middle" style="fill:#ffffff">20%</text>
+  <rect x="413.6" y="83.0" width="40.8" height="161.0" rx="3" fill="#a51c30"/>
+  <text x="434.0" y="100.0" class="val" text-anchor="middle" style="fill:#ffffff">23%</text>
+  <rect x="481.6" y="132.0" width="40.8" height="112.0" rx="3" fill="#2463c9"/>
+  <text x="502.0" y="149.0" class="val" text-anchor="middle" style="fill:#ffffff">16%</text>
+  <rect x="549.6" y="146.0" width="40.8" height="98.0" rx="3" fill="#2463c9"/>
+  <text x="570.0" y="163.0" class="val" text-anchor="middle" style="fill:#ffffff">14%</text>
+  <rect x="617.6" y="132.0" width="40.8" height="112.0" rx="3" fill="#2463c9"/>
+  <text x="638.0" y="149.0" class="val" text-anchor="middle" style="fill:#ffffff">16%</text>
+  <rect x="685.6" y="125.0" width="40.8" height="119.0" rx="3" fill="#2463c9"/>
+  <text x="706.0" y="142.0" class="val" text-anchor="middle" style="fill:#ffffff">17%</text>
+  <text x="400.0" y="310" class="axis" text-anchor="middle">Month the PR was merged, 2026 (n = PRs merged that month)</text>
+</svg>

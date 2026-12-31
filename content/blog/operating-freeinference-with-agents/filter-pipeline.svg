@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="t d">
+  <title id="t">AI filters output before it reaches a person</title>
+  <desc id="d">Raw logs and agent output pass through AI-based filtering, which drops noise. What remains becomes a daily report and dashboard, or, if it needs action now, an urgent Slack alert. A human operator takes the action.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #18181b; }
+    .title { font-size: 14px; font-weight: 700; }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+    .sub { font-size: 12px; fill: #6b6b76; }
+    .body { font-size: 12px; fill: #3f3f46; }
+    .lbl { font-size: 12.5px; fill: #3f3f46; }
+    .val { font-size: 12px; font-weight: 700; }
+    .axis { font-size: 11px; fill: #6b6b76; }
+  </style>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3f46"/></marker>
+    <marker id="a-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a51c30"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2463c9"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c27803"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f8a5f"/></marker>
+  </defs>
+  <rect width="760" height="200" fill="#ffffff"/>
+  <rect x="16" y="50" width="150" height="90" rx="10" fill="#f7f6f3" stroke="#3f3f46" stroke-width="1.4"/>
+  <text x="91.0" y="83.0" class="title" text-anchor="middle">Raw output</text>
+  <text x="91.0" y="99.0" class="sub" text-anchor="middle">every log line</text>
+  <text x="91.0" y="115.0" class="sub" text-anchor="middle">and agent run</text>
+  <line x1="166" y1="95" x2="196" y2="95" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <rect x="198" y="50" width="150" height="90" rx="10" fill="#a51c30" stroke="#a51c30" stroke-width="1.4"/>
+  <text x="273" y="88" class="title" text-anchor="middle" style="fill:#ffffff">AI filtering</text>
+  <text x="273" y="106" class="sub" text-anchor="middle" style="fill:#f6d6dc">drops noise,</text>
+  <text x="273" y="121" class="sub" text-anchor="middle" style="fill:#f6d6dc">keeps the signal</text>
+  <path d="M348 80 H372 V48 H396" fill="none" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <path d="M348 110 H372 V142 H396" fill="none" stroke="#3f3f46" stroke-width="1.6" marker-end="url(#a-ink)"/>
+  <rect x="398" y="16" width="180" height="64" rx="10" fill="#eaf1fc" stroke="#2463c9" stroke-width="1.4"/>
+  <text x="488.0" y="44.0" class="title" text-anchor="middle">Daily report, dashboard</text>
+  <text x="488.0" y="60.0" class="sub" text-anchor="middle">AI-assisted visual summary</text>
+  <rect x="398" y="110" width="180" height="64" rx="10" fill="#fdf3e1" stroke="#c27803" stroke-width="1.4"/>
+  <text x="488.0" y="138.0" class="title" text-anchor="middle">Urgent alert in Slack</text>
+  <text x="488.0" y="154.0" class="sub" text-anchor="middle">only what needs action now</text>
+  <path d="M578 142 H606 V95 H622" fill="none" stroke="#c27803" stroke-width="1.6" marker-end="url(#a-amber)"/>
+  <path d="M578 48 H606 V95" fill="none" stroke="#2463c9" stroke-width="1.6"/>
+  <rect x="624" y="50" width="120" height="90" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="684.0" y="83.0" class="title" text-anchor="middle">Human</text>
+  <text x="684.0" y="99.0" class="title" text-anchor="middle">operator</text>
+  <text x="684.0" y="115.0" class="sub" text-anchor="middle">takes the action</text>
+</svg>
